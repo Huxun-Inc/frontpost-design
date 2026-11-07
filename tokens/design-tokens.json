@@ -42,6 +42,7 @@
     "2xl": 24,
     "pill": 999
   },
+  "cornerShape": "superellipse(1.45)",
   "space": {
     "2xs": 4,
     "xs": 8,

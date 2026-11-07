@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrontPost · 连续曲率试样</title>
+  <style>
+    :root { color-scheme: light; --ink:#24363a; --muted:#748184; --brand:#264653; --teal:#a8dddc; --paper:#f5f7f5; --line:#e3e9e6; --radius:24px; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; }
+    .page { max-width:1120px; margin:auto; padding:36px 28px 64px; }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:44px; }
+    .brand { display:flex; align-items:center; gap:11px; font-size:17px; font-weight:700; letter-spacing:-.02em; color:var(--brand); }
+    .mark { width:30px;height:30px;border-radius:10px;background:var(--brand);color:var(--teal);display:grid;place-items:center;font-size:18px; }
+    .tag { color:#55706e; background:#e5f2ef; border-radius:999px; padding:7px 13px; font-size:12px; }
+    h1 { font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.045em;margin:0 0 12px; }
+    .intro { color:var(--muted); margin:0 0 30px; }
+    .switch { display:flex; gap:8px; margin-bottom:22px; }
+    button { border:1px solid var(--line); background:#fff; color:var(--muted); padding:8px 14px; border-radius:12px; font:inherit; cursor:pointer; }
+    button.active { background:var(--brand); color:white; border-color:var(--brand); }
+    .demo { display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:stretch; }
+    .sidebar,.content,.article,.control,.dialog { background:#fff;border:1px solid var(--line); }
+    .sidebar { padding:20px 14px; border-radius:20px; }
+    .logo { font-size:13px;color:var(--muted);padding:3px 10px 18px; }
+    .nav { padding:10px 12px;margin:4px 0;color:#637174;border-radius:12px; }
+    .nav.selected { background:#edf5f3;color:var(--brand);font-weight:600; }
+    .content { padding:26px; border-radius:24px; }
+    .topline { display:flex;justify-content:space-between;align-items:center;margin-bottom:23px; }
+    .eyebrow { color:#73817f;font-size:12px;letter-spacing:.04em; }
+    .avatar { width:34px;height:34px;border-radius:50%;background:#dcebe7;display:grid;place-items:center;color:var(--brand);font-size:12px; }
+    .heading { font-size:24px;font-weight:680;letter-spacing:-.035em;margin:0 0 5px; }
+    .sub { color:var(--muted);font-size:13px;margin:0 0 20px; }
+    .article { border-radius:20px;padding:20px;display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center; }
+    .pill { display:inline-flex;padding:5px 9px;border-radius:999px;background:#e8f3f0;color:#446b68;font-size:11px;margin-bottom:9px; }
+    .article h3 { margin:0 0 8px;font-size:17px;line-height:1.35;letter-spacing:-.02em; }
+    .article p { margin:0;color:var(--muted);font-size:13px; }
+    .art { height:112px;border-radius:16px;background:radial-gradient(ellipse at 70% 35%,#f5d9a7 0 8%,transparent 9%),radial-gradient(ellipse at 42% 54%,#75aaa4 0 24%,transparent 25%),linear-gradient(140deg,#e8f1eb,#cadeda); }
+    .controls { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px; }
+    .control { padding:13px 15px;border-radius:14px;color:#536468;font-size:13px;display:flex;justify-content:space-between;align-items:center; }
+    .control strong { color:var(--brand);font-weight:600; }
+    .dialog { position:relative;margin:15px 0 0 auto;width:min(360px,100%);padding:17px 18px;border-radius:20px;box-shadow:0 10px 30px #203c3c12; }
+    .dialog b { display:block;font-size:13px;margin-bottom:4px; }
+    .dialog span { color:var(--muted);font-size:12px; }
+    .foot { display:flex;justify-content:space-between;align-items:center;margin-top:24px;color:#81908e;font-size:12px; }
+    .swatch { display:inline-flex;align-items:center;gap:8px; }
+    .dot { width:10px;height:10px;border-radius:50%;background:var(--brand); }
+    .smooth .sidebar,.smooth .content,.smooth .article,.smooth .control,.smooth .dialog { corner-shape:superellipse(1.45); }
+    .smooth .sidebar { border-radius:24px; }
+    .smooth .content { border-radius:28px; }
+    .smooth .article,.smooth .dialog { border-radius:24px; }
+    .smooth .control { border-radius:17px; }
+    .smooth .nav { corner-shape:superellipse(1.35); }
+    .smooth .nav.selected { border-radius:14px; }
+    .smooth .mark { corner-shape:superellipse(1.4); border-radius:12px; }
+    @supports not (corner-shape:superellipse(1.45)) { .smooth .sidebar,.smooth .content,.smooth .article,.smooth .control,.smooth .dialog,.smooth .nav,.smooth .mark { border-radius:24px; } }
+    @media(max-width:700px) { .page{padding:22px 16px 40px}.demo{grid-template-columns:1fr}.sidebar{display:flex;gap:6px;overflow:auto;padding:10px}.logo{display:none}.nav{white-space:nowrap}.content{padding:18px}.article{grid-template-columns:1fr 92px;padding:15px}.art{height:92px}.controls{grid-template-columns:1fr}.foot{align-items:flex-start;gap:10px;flex-direction:column} }
+  </style>
+</head>
+<body>
+  <main class="page" id="preview">
+    <header><div class="brand"><span class="mark">✦</span>FrontPost</div><span class="tag">界面试样 · 连续曲率</span></header>
+    <h1>让界面的转角，<br>更自然地流过去。</h1>
+    <p class="intro">以现有 12 / 16 / 20 / 24px 圆角体系为基础，试用超椭圆曲率近似。切换查看普通圆角与连续曲率。</p>
+    <div class="switch"><button class="active" data-mode="smooth">连续曲率近似</button><button data-mode="round">现有圆角</button></div>
+    <section class="demo">
+      <aside class="sidebar"><div class="logo">你的研究信息流</div><div class="nav selected">为你推荐</div><div class="nav">研究主题</div><div class="nav">稍后阅读</div><div class="nav">AI 简报</div></aside>
+      <div class="content">
+        <div class="topline"><span class="eyebrow">SUNDAY · NOV 08</span><span class="avatar">林</span></div>
+        <h2 class="heading">早上好，今天的前沿</h2><p class="sub">根据你的关注方向，为你挑选了 18 条新进展</p>
+        <article class="article"><div><span class="pill">机器学习 · 论文</span><h3>让智能体在长程任务中学会规划与自我修正</h3><p>一种结合层级记忆与反馈校准的轻量方法，在复杂任务上展现出更稳定的表现。</p></div><div class="art"></div></article>
+        <div class="controls"><div class="control"><span>阅读进度</span><strong>03 / 18</strong></div><div class="control"><span>今日主题</span><strong>智能体规划　⌄</strong></div></div>
+        <div class="dialog"><b>已加入稍后阅读</b><span>你可以在「稍后阅读」中继续查看这篇内容。</span></div>
+        <div class="foot"><span class="swatch"><i class="dot"></i>FrontPost 品牌色 · #264653</span><span>超椭圆角：渐进收圆，减少拐角处的突变感</span></div>
+      </div>
+    </section>
+  </main>
+  <script>const root=document.querySelector('#preview');document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{root.classList.toggle('smooth',button.dataset.mode==='smooth');document.querySelectorAll('[data-mode]').forEach(item=>item.classList.toggle('active',item===button));}));root.classList.add('smooth');</script>
+</body>
+</html>
