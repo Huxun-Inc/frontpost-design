@@ -4,6 +4,10 @@
   padding: 0;
 }
 
+@supports (corner-shape: superellipse(1.45)) {
+  :where(*, *::before, *::after) { corner-shape: superellipse(1.45); }
+}
+
 @font-face {
   font-family: 'Arial Unicode MS';
   src: url('global-knowledge-lottie/fonts/ArialUnicode.ttf') format('truetype');
