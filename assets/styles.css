@@ -1,3 +1,5 @@
+@import url('../tokens/tokens.css');
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -24,348 +26,12 @@
   font-display: block;
 }
 
-:root {
-  color-scheme: light;
-  font-size: 16px;
+/* Token 层见 tokens/tokens.css：由 tokens/design-tokens.json 派生，
+   包括色彩（明/暗/三主题强调色）、圆角、间距、字号三档、动效、阴影、层级、
+   断点、不透明度与焦点规格。此文件不再重复声明 Token，只写组件与页面样式。 */
 
-  --font-display: 'Noto Sans SC', 'Inter', system-ui, sans-serif;
-  --font-ui: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Inter', system-ui, sans-serif;
-  --font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-
-  --paper: #F7F7F5;
-  --paper-warm: #F3F4F2;
-  --surface: #FFFFFF;
-  --surface-muted: #F0F1EF;
-  --surface-hover: #E8EAE7;
-  --surface-active: #DEE2DD;
-
-  --neutral-950: #1F3238;
-  --neutral-900: #264653;
-  --neutral-800: #3A5A64;
-  --neutral-700: #506E77;
-  --neutral-600: #6B716F;
-  --neutral-500: #8A908D;
-  --neutral-400: #A3A8A4;
-  --neutral-300: #BCC0BC;
-  --neutral-200: #D6D9D5;
-  --neutral-100: #E8EAE7;
-  --neutral-50: #F7F7F5;
-
-  --ink: #1A1A1A;
-  --ink-soft: #4A4A4A;
-  --ink-muted: #7A7A7A;
-  --ink-faint: #AAAAAA;
-
-  --line: rgba(38, 70, 83, 0.18);
-  --line-soft: rgba(38, 70, 83, 0.1);
-  --line-strong: rgba(38, 70, 83, 0.3);
-
-  --brand: #264653;
-  --brand-press: #1C343D;
-  --brand-soft: rgba(168, 221, 220, 0.34);
-  --brand-line: rgba(38, 70, 83, 0.22);
-  --accent: #A8DDDC;
-  --accent-press: #7CBFC0;
-  --warm-note: #FFF9E8;
-  --warm-note-strong: #FFF3C4;
-  --proof: #B75D46;
-  --moss: #6F7B52;
-  --ochre: #C99B3B;
-
-  --success: #6F7B52;
-  --success-soft: rgba(111, 123, 82, 0.12);
-  --warning: #B97824;
-  --warning-soft: rgba(201, 155, 59, 0.13);
-  --danger: #B75D46;
-  --danger-soft: rgba(183, 93, 70, 0.12);
-  --violet: #736283;
-  --violet-soft: rgba(115, 98, 131, 0.12);
-
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 24px;
-  --radius-pill: 999px;
-
-  --motion-duration-quick: 160ms;
-  --motion-duration-page: 240ms;
-  --motion-duration-panel: 280ms;
-
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 20px;
-  --space-xl: 24px;
-  --space-2xl: 32px;
-  --space-3xl: 48px;
-  --space-4xl: 64px;
-
-  --shadow-xs: 0 1px 2px rgba(38, 70, 83, 0.04);
-  --shadow-sm: 0 2px 8px -2px rgba(38, 70, 83, 0.08), 0 1px 2px rgba(38, 70, 83, 0.04);
-  --shadow-md: 0 10px 28px -12px rgba(38, 70, 83, 0.18), 0 4px 10px -6px rgba(38, 70, 83, 0.12);
-  --shadow-lg: 0 22px 44px -18px rgba(38, 70, 83, 0.22), 0 8px 16px -8px rgba(38, 70, 83, 0.12);
-  --shadow-xl: 0 34px 70px -24px rgba(38, 70, 83, 0.28), 0 18px 34px -18px rgba(38, 70, 83, 0.16);
-
-  --glass-bg: rgba(255, 255, 255, 0.62);
-  --glass-bg-strong: rgba(255, 255, 255, 0.82);
-  --glass-border: rgba(255, 255, 255, 0.62);
-  --glass-blur: 20px;
-  --page-gradient-top: #FFFFFF;
-  --grid-line-major: rgba(38, 70, 83, 0.04);
-  --grid-line-minor: rgba(38, 70, 83, 0.03);
-  --panel-tint-top: rgba(255, 255, 255, 0.72);
-  --panel-tint-bottom: rgba(255, 255, 255, 0.48);
-  --pill-base: rgba(255, 255, 255, 0.66);
-  --warm-surface: rgba(255, 249, 232, 0.58);
-  --warm-surface-strong: rgba(255, 249, 232, 0.8);
-  --warm-border: rgba(201, 155, 59, 0.2);
-  --mission-glow: rgba(255, 255, 255, 0.08);
-
-  --neu-light: #FFFFFF;
-  --neu-dark: #D9DCE2;
-  --neu-shadow: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
-  --neu-shadow-sm: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
-  --neu-shadow-inset: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
-  --neu-shadow-inset-sm: inset 2px 2px 4px var(--neu-dark), inset -2px -2px 4px var(--neu-light);
-
-  --ease-out: cubic-bezier(.22, 1, .36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-  --container: 1120px;
-  --navbar-height: 60px;
-
-  --font-display-size: 48px;
-  --font-display-line: 1.15;
-  --font-display-weight: 800;
-
-  --font-headline-size: 28px;
-  --font-headline-line: 1.3;
-  --font-headline-weight: 700;
-
-  --font-title1-size: 22px;
-  --font-title1-line: 1.35;
-  --font-title1-weight: 700;
-
-  --font-title2-size: 18px;
-  --font-title2-line: 1.4;
-  --font-title2-weight: 600;
-
-  --font-body-size: 15px;
-  --font-body-line: 1.6;
-  --font-body-weight: 400;
-
-  --font-body-sm-size: 14px;
-  --font-body-sm-line: 1.55;
-  --font-body-sm-weight: 400;
-
-  --font-caption-size: 12px;
-  --font-caption-line: 1.5;
-  --font-caption-weight: 500;
-
-  --font-micro-size: 11px;
-  --font-micro-line: 1.4;
-  --font-micro-weight: 500;
-}
-
-/* 字号缩放 */
-html[data-font-size="small"] {
-  --font-body-size: 13px;
-  --font-body-sm-size: 12px;
-  --font-caption-size: 11px;
-  --font-micro-size: 10px;
-  --font-display-size: 36px;
-  --font-headline-size: 24px;
-  --font-title1-size: 18px;
-  --font-title2-size: 15px;
-}
-
-html[data-font-size="medium"] {
-  --font-body-size: 15px;
-  --font-body-sm-size: 14px;
-  --font-caption-size: 12px;
-  --font-micro-size: 11px;
-  --font-display-size: 42px;
-  --font-headline-size: 28px;
-  --font-title1-size: 20px;
-  --font-title2-size: 17px;
-}
-
-html[data-font-size="large"] {
-  --font-body-size: 17px;
-  --font-body-sm-size: 16px;
-  --font-caption-size: 14px;
-  --font-micro-size: 12px;
-  --font-display-size: 48px;
-  --font-headline-size: 32px;
-  --font-title1-size: 23px;
-  --font-title2-size: 19px;
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --paper: #111318;
-  --paper-warm: #151820;
-  --surface: #1A1D24;
-  --surface-muted: #22262E;
-  --surface-hover: #2A2F38;
-  --surface-active: #333842;
-
-  --neutral-950: #0A0C10;
-  --neutral-900: #111318;
-  --neutral-850: #151820;
-  --neutral-800: #1A1D24;
-  --neutral-700: #22262E;
-  --neutral-600: #2A2F38;
-  --neutral-500: #333842;
-  --neutral-400: #4A5060;
-  --neutral-300: #6A7080;
-  --neutral-200: #8A90A0;
-  --neutral-100: #B0B5C0;
-  --neutral-50: #D5D8DE;
-
-  --ink: #E8E8E8;
-  --ink-soft: #BDBDBD;
-  --ink-muted: #7A7A7A;
-  --ink-faint: #555555;
-
-  --line: rgba(200, 205, 215, 0.16);
-  --line-soft: rgba(200, 205, 215, 0.09);
-  --line-strong: rgba(200, 205, 215, 0.28);
-
-  --brand: #A8DDDC;
-  --brand-press: #CDEDEC;
-  --brand-soft: rgba(168, 221, 220, 0.14);
-  --brand-line: rgba(168, 221, 220, 0.28);
-  --accent: #DCE9E9;
-  --accent-press: #C8DFDE;
-  --proof: #D59680;
-  --moss: #A9B180;
-  --ochre: #D7B45D;
-
-  --success: #A9B180;
-  --success-soft: rgba(169, 177, 128, 0.13);
-  --warning: #D7B45D;
-  --warning-soft: rgba(215, 180, 93, 0.13);
-  --danger: #D59680;
-  --danger-soft: rgba(213, 150, 128, 0.13);
-  --violet: #BBAAC5;
-  --violet-soft: rgba(187, 170, 197, 0.13);
-
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-sm: 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 4px 8px -2px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.6), 0 8px 16px -4px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 32px 64px -12px rgba(0, 0, 0, 0.7), 0 16px 32px -8px rgba(0, 0, 0, 0.5);
-
-  --glass-bg: rgba(26, 29, 36, 0.62);
-  --glass-bg-strong: rgba(26, 29, 36, 0.82);
-  --glass-border: rgba(200, 205, 215, 0.12);
-  --glass-blur: 20px;
-  --page-gradient-top: #0E1015;
-  --grid-line-major: rgba(213, 216, 222, 0.05);
-  --grid-line-minor: rgba(213, 216, 222, 0.03);
-  --panel-tint-top: rgba(34, 38, 46, 0.92);
-  --panel-tint-bottom: rgba(21, 24, 32, 0.78);
-  --pill-base: rgba(26, 29, 36, 0.88);
-  --warm-surface: rgba(215, 180, 93, 0.11);
-  --warm-surface-strong: rgba(215, 180, 93, 0.16);
-  --warm-border: rgba(215, 180, 93, 0.22);
-  --mission-glow: rgba(213, 216, 222, 0.06);
-
-  --neu-light: #1E2128;
-  --neu-dark: #080A0E;
-  --neu-shadow: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
-  --neu-shadow-sm: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
-  --neu-shadow-inset: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
-  --neu-shadow-inset-sm: inset 2px 2px 4px var(--neu-dark), inset -2px -2px 4px var(--neu-light);
-}
-
-/* 系统主题自动适配（仅当用户未手动设置时生效） */
+/* 系统主题下的主题切换图标：Token 已由 tokens/tokens.css 提供，这里只处理图标态 */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-
-    --paper: #111318;
-    --paper-warm: #151820;
-    --surface: #1A1D24;
-    --surface-muted: #22262E;
-    --surface-hover: #2A2F38;
-    --surface-active: #333842;
-
-    --neutral-950: #0A0C10;
-    --neutral-900: #111318;
-    --neutral-850: #151820;
-    --neutral-800: #1A1D24;
-    --neutral-700: #22262E;
-    --neutral-600: #2A2F38;
-    --neutral-500: #333842;
-    --neutral-400: #4A5060;
-    --neutral-300: #6A7080;
-    --neutral-200: #8A90A0;
-    --neutral-100: #B0B5C0;
-    --neutral-50: #D5D8DE;
-
-    --ink: #E8E8E8;
-    --ink-soft: #BDBDBD;
-    --ink-muted: #7A7A7A;
-    --ink-faint: #555555;
-
-    --line: rgba(200, 205, 215, 0.16);
-    --line-soft: rgba(200, 205, 215, 0.09);
-    --line-strong: rgba(200, 205, 215, 0.28);
-
-    --brand: #A8DDDC;
-    --brand-press: #CDEDEC;
-    --brand-soft: rgba(168, 221, 220, 0.14);
-    --brand-line: rgba(168, 221, 220, 0.28);
-    --accent: #DCE9E9;
-    --accent-press: #C8DFDE;
-    --proof: #D59680;
-    --moss: #A9B180;
-    --ochre: #D7B45D;
-
-    --success: #A9B180;
-    --success-soft: rgba(169, 177, 128, 0.13);
-    --warning: #D7B45D;
-    --warning-soft: rgba(215, 180, 93, 0.13);
-    --danger: #D59680;
-    --danger-soft: rgba(213, 150, 128, 0.13);
-    --violet: #BBAAC5;
-    --violet-soft: rgba(187, 170, 197, 0.13);
-
-    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-sm: 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 4px 8px -2px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.6), 0 8px 16px -4px rgba(0, 0, 0, 0.4);
-    --shadow-xl: 0 32px 64px -12px rgba(0, 0, 0, 0.7), 0 16px 32px -8px rgba(0, 0, 0, 0.5);
-
-    --glass-bg: rgba(26, 29, 36, 0.62);
-    --glass-bg-strong: rgba(26, 29, 36, 0.82);
-    --glass-border: rgba(200, 205, 215, 0.12);
-    --glass-blur: 20px;
-    --page-gradient-top: #0E1015;
-    --grid-line-major: rgba(213, 216, 222, 0.05);
-    --grid-line-minor: rgba(213, 216, 222, 0.03);
-    --panel-tint-top: rgba(34, 38, 46, 0.92);
-    --panel-tint-bottom: rgba(21, 24, 32, 0.78);
-    --pill-base: rgba(26, 29, 36, 0.88);
-    --warm-surface: rgba(215, 180, 93, 0.11);
-    --warm-surface-strong: rgba(215, 180, 93, 0.16);
-    --warm-border: rgba(215, 180, 93, 0.22);
-    --mission-glow: rgba(213, 216, 222, 0.06);
-
-    --neu-light: #1E2128;
-    --neu-dark: #080A0E;
-    --neu-shadow: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
-    --neu-shadow-sm: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
-    --neu-shadow-inset: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
-    --neu-shadow-inset-sm: inset 2px 2px 4px var(--neu-dark), inset -2px -2px 4px var(--neu-light);
-  }
-
   :root:not([data-theme]) .theme-toggle [data-theme-icon="sun"] {
     opacity: 0;
     transform: rotate(90deg) scale(0);
@@ -548,6 +214,7 @@ img {
   font-size: var(--font-body-sm-size);
   font-weight: 500;
   color: var(--ink-muted);
+  white-space: nowrap;
   transition: all 150ms var(--ease-out);
 }
 
@@ -696,9 +363,9 @@ img {
 .btn-lg { height: 44px; padding: 0 var(--space-lg); font-size: var(--font-body-size); }
 
 .btn-primary {
-  background: var(--brand);
-  color: var(--paper);
-  box-shadow: 0 10px 22px -14px var(--brand);
+  background: var(--brand-fill);
+  color: var(--on-brand);
+  box-shadow: 0 10px 22px -14px var(--brand-fill);
 }
 
 .btn-primary:hover {
@@ -3544,7 +3211,7 @@ img {
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   padding: var(--space-xl);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-sm);
 }
 
 .typo-showcase-head {

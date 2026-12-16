@@ -1,0 +1,557 @@
+/*
+ * FrontPost Design — 唯一视觉 Token 层
+ * 由 tokens/design-tokens.json 派生，禁止在组件样式里新增字面量颜色/圆角/时长。
+ * 产品侧对应实现：frontpost@dev frontend/web/src/style.css（:root / [data-theme] / [data-accent]）
+ *
+ * 角色约定（与产品端命名对齐）
+ *   --brand-fill   实心品牌控件背景（产品 --brand）
+ *   --brand-ink    品牌色文字/图标（产品 --brand-text）
+ *   --brand        设计站兼容别名 = brand-ink，历史样式以文字色为主，故沿用
+ *   --line         border 级别描边（产品 --line-strong）
+ *   --line-hairline 面板内分隔线（产品 --line）
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 字体 ---------- */
+  --font-ui: 'Noto Sans SC', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  --font-display: 'Noto Sans SC', 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-editorial: 'Newsreader', 'Noto Serif SC', 'Noto Naskh Arabic', 'Songti SC', SimSun, Georgia, serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- 色彩：surface ---------- */
+  --paper: #F7F7F5;
+  --paper-warm: #F3F4F2;
+  --surface: #FFFFFF;
+  --surface-muted: #F0F1EF;
+  --surface-hover: #E8EAE7;
+  --surface-active: #DEE2DD;
+  --ai-workspace-pane: #FFFFFF;
+
+  /* ---------- 色彩：文字 ---------- */
+  --ink: #1F3238;
+  --ink-soft: #264653;
+  --ink-muted: #6B716F;
+  --ink-faint: #9A9E98;
+
+  /* ---------- 色彩：线 ---------- */
+  --line: #D7D8D4;
+  --line-soft: #EDEDEA;
+  --line-strong: #D7D8D4;
+  --line-hairline: #EDEDEA;
+
+  /* ---------- 色彩：品牌角色 ---------- */
+  --brand-fill: #264653;
+  --brand-ink: #264653;
+  --brand: var(--brand-ink);
+  --brand-text: var(--brand-ink);
+  --brand-press: #1C343D;
+  --brand-soft: rgb(168 221 220 / 34%);
+  --brand-line: rgb(38 70 83 / 22%);
+  --on-brand: #FFFFFF;
+  --signal-fill: #264653;
+  --signal-ink: #FFFFFF;
+  --signal-track: #E3EBE9;
+
+  /* ---------- 色彩：强调与状态 ---------- */
+  --accent: #A8DDDC;
+  --accent-strong: #7FC9C8;
+  --accent-press: #7CBFC0;
+  --notice: #FFF9E8;
+  --warm-note: var(--notice);
+  --warm-note-strong: #FFF3C4;
+  --proof: #B75D46;
+  --moss: #6F7B52;
+  --ochre: #C99B3B;
+  --violet: #736283;
+  --violet-soft: rgb(115 98 131 / 12%);
+
+  --status-ok: #2F9E6E;
+  --status-ok-high: #86CFAE;
+  --status-ok-soft: rgb(47 158 110 / 14%);
+  --status-ok-ink: #1F7A52;
+  --status-warn-soft: rgb(201 155 59 / 16%);
+  --status-warn-ink: #8A6817;
+  --status-down-soft: rgb(183 93 70 / 14%);
+  --status-down-ink: #94452F;
+
+  /* 旧名别名，语义等同上面的 status-* */
+  --success: var(--status-ok);
+  --success-soft: var(--status-ok-soft);
+  --warning: var(--status-warn-ink);
+  --warning-soft: var(--status-warn-soft);
+  --danger: var(--status-down-ink);
+  --danger-soft: var(--status-down-soft);
+
+  /* ---------- 中性色阶（图表、热力图、封面） ---------- */
+  --neutral-950: #1F3238;
+  --neutral-900: #264653;
+  --neutral-800: #3A5A64;
+  --neutral-700: #506E77;
+  --neutral-600: #6B716F;
+  --neutral-500: #8A908D;
+  --neutral-400: #A3A8A4;
+  --neutral-300: #BCC0BC;
+  --neutral-200: #D6D9D5;
+  --neutral-100: #E8EAE7;
+  --neutral-50: #F7F7F5;
+
+  /* ---------- 圆角 ---------- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-pill: 999px;
+  --corner-shape: superellipse(1.45);
+
+  /* ---------- 间距 ---------- */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+
+  /* ---------- 字号层级（medium 为基准，small/large 见文件末尾） ---------- */
+  /* 设计站展示用字重：产品 UI 空态标题用 500（design-tokens.json typeScale.displayUi.weight），
+     营销/页面主标题取 700，与产品 headline 字重一致。 */
+  --font-display-size: 42px;
+  --font-display-line: 1.1;
+  --font-display-weight: 700;
+  --font-display-tracking: -0.035em;
+
+  --font-editorial-size: clamp(34px, 4.5vw, 58px);
+  --font-editorial-line: 1.1;
+  --font-editorial-weight: 600;
+  --font-editorial-tracking: -0.02em;
+
+  --font-headline-size: 28px;
+  --font-headline-line: 1.3;
+  --font-headline-weight: 700;
+
+  --font-title1-size: 20px;
+  --font-title1-line: 1.35;
+  --font-title1-weight: 700;
+
+  --font-title2-size: 18px;
+  --font-title2-line: 1.4;
+  --font-title2-weight: 600;
+
+  --font-body-size: 15px;
+  --font-body-line: 1.6;
+  --font-body-weight: 400;
+
+  --font-body-sm-size: 14px;
+  --font-body-sm-line: 1.55;
+  --font-body-sm-weight: 400;
+
+  --font-caption-size: 12px;
+  --font-caption-line: 1.5;
+  --font-caption-weight: 500;
+
+  --font-micro-size: 11px;
+  --font-micro-line: 1.4;
+  --font-micro-weight: 500;
+
+  --font-badge-size: 10px;
+  --font-badge-line: 1.4;
+  --font-badge-weight: 700;
+  --font-badge-tracking: 0.04em;
+
+  /* 产品 --font-small-size 对应档位 */
+  --font-small-size: 13px;
+
+  /* ---------- 动效 ---------- */
+  --motion-duration-quick: 120ms;
+  --motion-duration-feedback: 160ms;
+  --motion-duration-page: 240ms;
+  --motion-duration-panel: 280ms;
+  --motion-duration-image: 420ms;
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-enter: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-image: cubic-bezier(.42, 0, 1, .42);
+  --ease-skeleton: cubic-bezier(.42, 0, .58, 1);
+
+  --image-reveal-blur: 12px;
+  --image-reveal-scale: 1.035;
+  --skeleton-cycle: 3400ms;
+
+  /* ---------- 阴影 ---------- */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 3%);
+  --shadow-sm: 0 2px 8px -2px rgb(38 70 83 / 8%), 0 1px 2px rgb(38 70 83 / 4%);
+  --shadow-md: 0 10px 28px -12px rgb(38 70 83 / 18%), 0 4px 10px -6px rgb(38 70 83 / 12%);
+  --shadow-header: 0 10px 30px -24px rgb(8 29 35 / 48%);
+  --shadow-lg: 0 22px 44px -18px rgb(38 70 83 / 22%), 0 8px 16px -8px rgb(38 70 83 / 12%);
+  --shadow-xl: 0 34px 70px -24px rgb(38 70 83 / 28%), 0 18px 34px -18px rgb(38 70 83 / 16%);
+
+  /* ---------- 层级 ---------- */
+  --layer-header: 80;
+  --layer-menu: 120;
+  --layer-popover: 160;
+  --layer-backdrop: 200;
+  --layer-dialog: 210;
+  --layer-notice: 250;
+  --layer-system: 1000;
+
+  /* ---------- 布局 ---------- */
+  --container: 1180px;
+  --reading-max: 760px;
+  --ai-rail: 210px;
+  --ai-evidence: 286px;
+  --navbar-height: 60px;
+  --touch-target: 44px;
+
+  /* ---------- 不透明度与焦点 ---------- */
+  --opacity-disabled: 0.45;
+  --opacity-pressed: 0.38;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---------- 断点（供 JS / 文档消费） ---------- */
+  --bp-compact: 600px;
+  --bp-mobile: 760px;
+  --bp-tablet: 900px;
+  --bp-laptop: 1120px;
+  --bp-wide: 1200px;
+
+  /* ---------- 站点外观扩展（设计站专用，产品以 backdrop-filter 实现） ---------- */
+  --glass-bg: rgb(255 255 255 / 62%);
+  --glass-bg-strong: rgb(255 255 255 / 82%);
+  --glass-border: rgb(255 255 255 / 62%);
+  --glass-blur: 20px;
+  --page-gradient-top: #FFFFFF;
+  --grid-line-major: rgb(38 70 83 / 4%);
+  --grid-line-minor: rgb(38 70 83 / 3%);
+  --panel-tint-top: rgb(255 255 255 / 72%);
+  --panel-tint-bottom: rgb(255 255 255 / 48%);
+  --pill-base: rgb(255 255 255 / 66%);
+  --warm-surface: rgb(255 249 232 / 58%);
+  --warm-surface-strong: rgb(255 249 232 / 80%);
+  --warm-border: rgb(201 155 59 / 20%);
+  --mission-glow: rgb(255 255 255 / 8%);
+
+  --neu-light: #FFFFFF;
+  --neu-dark: #D9DCE2;
+  --neu-shadow: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light);
+  --neu-shadow-sm: 4px 4px 8px var(--neu-dark), -4px -4px 8px var(--neu-light);
+  --neu-shadow-inset: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
+  --neu-shadow-inset-sm: inset 2px 2px 4px var(--neu-dark), inset -2px -2px 4px var(--neu-light);
+}
+
+/* ---------- 暗色：石墨中性，深青只作品牌点缀 ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ai-workspace-pane: #111318;
+  --paper: #111318;
+  --paper-warm: #1A1D23;
+  --surface: #17191F;
+  --surface-muted: #1C1F26;
+  --surface-hover: #23262E;
+  --surface-active: #2A2E37;
+
+  --ink: #F4F5F3;
+  --ink-soft: #D2D5D2;
+  --ink-muted: #7A7A7A;
+  --ink-faint: #5C6067;
+
+  --line: #2D3038;
+  --line-soft: #23262D;
+  --line-strong: #3A3D46;
+  --line-hairline: #23262D;
+
+  --brand-fill: #264653;
+  --brand-ink: #A8C4C8;
+  --brand: var(--brand-ink);
+  --brand-text: var(--brand-ink);
+  --brand-press: #345966;
+  --brand-soft: rgb(38 70 83 / 26%);
+  --brand-line: rgb(38 70 83 / 68%);
+  --on-brand: #FFFFFF;
+  --signal-fill: #5D98A5;
+  --signal-ink: #111318;
+  --signal-track: #27313B;
+
+  --accent: #7FA6AA;
+  --accent-strong: #7FA6AA;
+  --accent-press: #7FA6AA;
+  --notice: #1E1B16;
+  --warm-note: var(--notice);
+  --proof: #D59680;
+  --moss: #A9B180;
+  --ochre: #D7B45D;
+  --violet: #BBAAC5;
+  --violet-soft: rgb(187 170 197 / 13%);
+
+  --status-ok: #3FBF87;
+  --status-ok-high: #2F9E6E;
+  --status-ok-soft: rgb(63 191 135 / 16%);
+  --status-ok-ink: #7FDCB4;
+  --status-warn-soft: rgb(219 169 74 / 16%);
+  --status-warn-ink: #E0BD6D;
+  --status-down-soft: rgb(214 108 84 / 16%);
+  --status-down-ink: #E08A72;
+
+  --neutral-950: #0A0C10;
+  --neutral-900: #111318;
+  --neutral-850: #151820;
+  --neutral-800: #17191F;
+  --neutral-700: #1C1F26;
+  --neutral-600: #23262E;
+  --neutral-500: #2A2E37;
+  --neutral-400: #3A3D46;
+  --neutral-300: #5C6067;
+  --neutral-200: #7A7A7A;
+  --neutral-100: #A8C4C8;
+  --neutral-50: #D2D5D2;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 50%);
+  --shadow-md: 0 12px 30px -12px rgb(0 0 0 / 70%);
+  --shadow-header: 0 10px 30px -24px rgb(0 0 0 / 70%);
+  --shadow-lg: 0 20px 40px -8px rgb(0 0 0 / 60%), 0 8px 16px -4px rgb(0 0 0 / 40%);
+  --shadow-xl: 0 32px 64px -12px rgb(0 0 0 / 70%), 0 16px 32px -8px rgb(0 0 0 / 50%);
+
+  --glass-bg: rgb(23 25 31 / 62%);
+  --glass-bg-strong: rgb(23 25 31 / 82%);
+  --glass-border: rgb(200 205 215 / 12%);
+  --page-gradient-top: #0E1015;
+  --grid-line-major: rgb(213 216 222 / 5%);
+  --grid-line-minor: rgb(213 216 222 / 3%);
+  --panel-tint-top: rgb(28 31 38 / 92%);
+  --panel-tint-bottom: rgb(17 19 24 / 78%);
+  --pill-base: rgb(23 25 31 / 88%);
+  --warm-surface: rgb(215 180 93 / 11%);
+  --warm-surface-strong: rgb(215 180 93 / 16%);
+  --warm-border: rgb(215 180 93 / 22%);
+  --mission-glow: rgb(213 216 222 / 6%);
+
+  --neu-light: #1E2128;
+  --neu-dark: #080A0E;
+}
+
+/* ---------- 系统主题自动适配（用户未手动选择时） ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --ai-workspace-pane: #111318;
+    --paper: #111318;
+    --paper-warm: #1A1D23;
+    --surface: #17191F;
+    --surface-muted: #1C1F26;
+    --surface-hover: #23262E;
+    --surface-active: #2A2E37;
+
+    --ink: #F4F5F3;
+    --ink-soft: #D2D5D2;
+    --ink-muted: #7A7A7A;
+    --ink-faint: #5C6067;
+
+    --line: #2D3038;
+    --line-soft: #23262D;
+    --line-strong: #3A3D46;
+    --line-hairline: #23262D;
+
+    --brand-fill: #264653;
+    --brand-ink: #A8C4C8;
+    --brand: var(--brand-ink);
+    --brand-text: var(--brand-ink);
+    --brand-press: #345966;
+    --brand-soft: rgb(38 70 83 / 26%);
+    --brand-line: rgb(38 70 83 / 68%);
+    --on-brand: #FFFFFF;
+    --signal-fill: #5D98A5;
+    --signal-ink: #111318;
+    --signal-track: #27313B;
+
+    --accent: #7FA6AA;
+    --accent-strong: #7FA6AA;
+    --accent-press: #7FA6AA;
+    --notice: #1E1B16;
+    --warm-note: var(--notice);
+    --proof: #D59680;
+    --moss: #A9B180;
+    --ochre: #D7B45D;
+    --violet: #BBAAC5;
+    --violet-soft: rgb(187 170 197 / 13%);
+
+    --status-ok: #3FBF87;
+    --status-ok-high: #2F9E6E;
+    --status-ok-soft: rgb(63 191 135 / 16%);
+    --status-ok-ink: #7FDCB4;
+    --status-warn-soft: rgb(219 169 74 / 16%);
+    --status-warn-ink: #E0BD6D;
+    --status-down-soft: rgb(214 108 84 / 16%);
+    --status-down-ink: #E08A72;
+
+    --neutral-950: #0A0C10;
+    --neutral-900: #111318;
+    --neutral-850: #151820;
+    --neutral-800: #17191F;
+    --neutral-700: #1C1F26;
+    --neutral-600: #23262E;
+    --neutral-500: #2A2E37;
+    --neutral-400: #3A3D46;
+    --neutral-300: #5C6067;
+    --neutral-200: #7A7A7A;
+    --neutral-100: #A8C4C8;
+    --neutral-50: #D2D5D2;
+
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 50%);
+    --shadow-md: 0 12px 30px -12px rgb(0 0 0 / 70%);
+    --shadow-header: 0 10px 30px -24px rgb(0 0 0 / 70%);
+    --shadow-lg: 0 20px 40px -8px rgb(0 0 0 / 60%), 0 8px 16px -4px rgb(0 0 0 / 40%);
+    --shadow-xl: 0 32px 64px -12px rgb(0 0 0 / 70%), 0 16px 32px -8px rgb(0 0 0 / 50%);
+
+    --glass-bg: rgb(23 25 31 / 62%);
+    --glass-bg-strong: rgb(23 25 31 / 82%);
+    --glass-border: rgb(200 205 215 / 12%);
+    --page-gradient-top: #0E1015;
+    --grid-line-major: rgb(213 216 222 / 5%);
+    --grid-line-minor: rgb(213 216 222 / 3%);
+    --panel-tint-top: rgb(28 31 38 / 92%);
+    --panel-tint-bottom: rgb(17 19 24 / 78%);
+    --pill-base: rgb(23 25 31 / 88%);
+    --warm-surface: rgb(215 180 93 / 11%);
+    --warm-surface-strong: rgb(215 180 93 / 16%);
+    --warm-border: rgb(215 180 93 / 22%);
+    --mission-glow: rgb(213 216 222 / 6%);
+
+    --neu-light: #1E2128;
+    --neu-dark: #080A0E;
+  }
+}
+
+/* ---------- 主题强调色 ---------- */
+[data-accent="lagoon"] {
+  --brand-fill: #47736F;
+  --brand-ink: #3C6763;
+  --brand: var(--brand-ink);
+  --brand-text: var(--brand-ink);
+  --brand-press: #365C58;
+  --signal-fill: #47736F;
+  --brand-line: color-mix(in srgb, #47736F 24%, transparent);
+  --brand-soft: color-mix(in srgb, #47736F 14%, var(--surface));
+  --accent: #A8D1C8;
+  --accent-strong: #79B3A9;
+}
+
+[data-accent="ochre"] {
+  --brand-fill: #876522;
+  --brand-ink: #74551D;
+  --brand: var(--brand-ink);
+  --brand-text: var(--brand-ink);
+  --brand-press: #6B4E1A;
+  --signal-fill: #876522;
+  --brand-line: color-mix(in srgb, #876522 24%, transparent);
+  --brand-soft: color-mix(in srgb, #876522 14%, var(--surface));
+  --accent: #E2C17B;
+  --accent-strong: #C99B3B;
+}
+
+[data-theme="dark"][data-accent="lagoon"] {
+  --ink-soft: #D2D5D2;
+  --brand-fill: #365C58;
+  --brand-ink: #A8D1C8;
+  --brand: var(--brand-ink);
+  --brand-text: var(--brand-ink);
+  --brand-press: #47736F;
+  --signal-fill: #79B3A9;
+  --brand-line: color-mix(in srgb, #A8D1C8 42%, transparent);
+  --brand-soft: color-mix(in srgb, #47736F 30%, var(--surface));
+  --accent: #79B3A9;
+  --accent-strong: #A8D1C8;
+}
+
+[data-theme="dark"][data-accent="ochre"] {
+  --ink-soft: #D2D5D2;
+  --brand-fill: #6B4E1A;
+  --brand-ink: #E2C17B;
+  --brand: var(--brand-ink);
+  --brand-text: var(--brand-ink);
+  --brand-press: #876522;
+  --signal-fill: #E2C17B;
+  --signal-ink: #111318;
+  --brand-line: color-mix(in srgb, #E2C17B 42%, transparent);
+  --brand-soft: color-mix(in srgb, #876522 30%, var(--surface));
+  --accent: #E2C17B;
+  --accent-strong: #E2C17B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])[data-accent="lagoon"] {
+    --ink-soft: #D2D5D2;
+    --brand-fill: #365C58;
+    --brand-ink: #A8D1C8;
+    --brand: var(--brand-ink);
+    --brand-text: var(--brand-ink);
+    --brand-press: #47736F;
+    --signal-fill: #79B3A9;
+    --brand-line: color-mix(in srgb, #A8D1C8 42%, transparent);
+    --brand-soft: color-mix(in srgb, #47736F 30%, var(--surface));
+    --accent: #79B3A9;
+    --accent-strong: #A8D1C8;
+  }
+
+  :root:not([data-theme])[data-accent="ochre"] {
+    --ink-soft: #D2D5D2;
+    --brand-fill: #6B4E1A;
+    --brand-ink: #E2C17B;
+    --brand: var(--brand-ink);
+    --brand-text: var(--brand-ink);
+    --brand-press: #876522;
+    --signal-fill: #E2C17B;
+    --signal-ink: #111318;
+    --brand-line: color-mix(in srgb, #E2C17B 42%, transparent);
+    --brand-soft: color-mix(in srgb, #876522 30%, var(--surface));
+    --accent: #E2C17B;
+    --accent-strong: #E2C17B;
+  }
+}
+
+/* ---------- 字号三档（产品 设置 → 字号 同步五个层级） ---------- */
+html[data-font-size="small"] {
+  --font-body-size: 13px;
+  --font-body-sm-size: 12px;
+  --font-caption-size: 11px;
+  --font-micro-size: 10px;
+  --font-small-size: 11px;
+  --font-display-size: 36px;
+  --font-headline-size: 24px;
+  --font-title1-size: 18px;
+  --font-title2-size: 15px;
+}
+
+html[data-font-size="medium"] {
+  --font-body-size: 15px;
+  --font-body-sm-size: 14px;
+  --font-caption-size: 12px;
+  --font-micro-size: 11px;
+  --font-small-size: 13px;
+  --font-display-size: 42px;
+  --font-headline-size: 28px;
+  --font-title1-size: 20px;
+  --font-title2-size: 17px;
+}
+
+html[data-font-size="large"] {
+  --font-body-size: 17px;
+  --font-body-sm-size: 16px;
+  --font-caption-size: 14px;
+  --font-micro-size: 12px;
+  --font-small-size: 14px;
+  --font-display-size: 48px;
+  --font-headline-size: 32px;
+  --font-title1-size: 23px;
+  --font-title2-size: 19px;
+}

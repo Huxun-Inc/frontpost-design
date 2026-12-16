@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="FrontPost Design 视觉扩展套件 — 编辑封面、产品内亮点模块、营销首屏与动效签名，全部基于既有 Token。" />
+    <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
+    <title>FrontPost Design — 视觉扩展套件</title>
+    <link rel="icon" href="brand/png/light/frontpost-logo-light-64.png" sizes="64x64" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/visual-extensions.css" />
+  </head>
+  <body data-page="extensions">
+    <a class="skip-link" href="#veMain" data-i18n="extensions.skip"></a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html" aria-label="FrontPost Design 首页">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="4" fill="var(--paper)" />
+            <path d="M16 4 C17 11 18 14 28 16 C18 18 17 21 16 28 C15 21 14 18 4 16 C14 14 15 11 16 4 Z" fill="var(--brand)" />
+          </svg>
+          <span class="brand-name">FrontPost Design</span>
+        </a>
+
+        <nav class="navbar-nav site-nav" aria-label="主导航" data-i18n-aria-label="landing.navAria">
+          <a href="index.html#mission" class="nav-link" data-i18n="landing.navPhilosophy"></a>
+          <a href="docs.html" class="nav-link" data-i18n="landing.navComponents"></a>
+          <a href="visual-extensions.html" class="nav-link is-active" aria-current="page" data-i18n="landing.navVisual"></a>
+          <a href="brand/frontpost-brand-design.html" class="nav-link" data-i18n="landing.navPages"></a>
+        </nav>
+
+        <div class="toolbar">
+          <button class="toolbar-button settings-toggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="toolbarSettings">
+            <i class="ph ph-gear-six"></i>
+            <span data-i18n="docs.settings"></span>
+          </button>
+          <div class="toolbar-settings" id="toolbarSettings">
+            <label class="toolbar-control">
+              <span data-i18n="docs.languageLabel"></span>
+              <select id="languageSelect" data-i18n-aria-label="docs.language" aria-label="语言">
+                <option value="zh">中文</option>
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+              </select>
+            </label>
+            <div class="toolbar-control">
+              <span data-i18n="docs.fontLabel"></span>
+              <div class="font-size-buttons" role="group" data-i18n-aria-label="docs.fontSize" aria-label="字号">
+                <button type="button" class="font-size-btn" data-font-size="small" data-i18n-aria-label="docs.fontSizeSmall" aria-label="小号字体">
+                  <span class="fs-icon-sm">A</span>
+                </button>
+                <button type="button" class="font-size-btn is-active" data-font-size="medium" data-i18n-aria-label="docs.fontSizeMedium" aria-label="中号字体">
+                  <span class="fs-icon-md">A</span>
+                </button>
+                <button type="button" class="font-size-btn" data-font-size="large" data-i18n-aria-label="docs.fontSizeLarge" aria-label="大号字体">
+                  <span class="fs-icon-lg">A</span>
+                </button>
+              </div>
+            </div>
+            <button class="icon-button theme-toggle" id="themeToggle" type="button" data-i18n-aria-label="docs.toggleTheme" aria-label="切换主题">
+              <i class="ph ph-sun" data-theme-icon="sun"></i>
+              <i class="ph-fill ph-moon" data-theme-icon="moon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="ve-main" id="veMain">
+      <section class="ve-hero">
+        <p class="ve-eyebrow"><i class="ph-fill ph-sparkle" aria-hidden="true"></i><span data-i18n="extensions.heroEyebrow"></span></p>
+        <h1 class="ve-title" data-i18n="extensions.heroTitle"></h1>
+        <p class="ve-lede" data-i18n="extensions.heroLede"></p>
+      </section>
+
+      <!-- 01 编辑封面 -->
+      <section class="ve-section" id="cover">
+        <div class="ve-section-head">
+          <h2><span class="ve-index" aria-hidden="true">01</span><span data-i18n="extensions.coverTitle"></span></h2>
+          <p data-i18n="extensions.coverDesc"></p>
+        </div>
+
+        <div class="ve-toolbar">
+          <div class="ve-field">
+            <span data-i18n="extensions.coverFormat"></span>
+            <div class="ve-segmented" role="group" data-i18n-aria-label="extensions.coverFormat" aria-label="比例">
+              <button type="button" data-format="wide" aria-pressed="true" data-i18n="extensions.coverWide"></button>
+              <button type="button" data-format="square" aria-pressed="false" data-i18n="extensions.coverSquare"></button>
+              <button type="button" data-format="story" aria-pressed="false" data-i18n="extensions.coverStory"></button>
+            </div>
+          </div>
+          <button type="button" class="ve-toggle" data-tone-toggle aria-pressed="false">
+            <i class="ph ph-moon" aria-hidden="true"></i>
+            <span data-i18n="extensions.coverDark"></span>
+          </button>
+          <button type="button" class="ve-toggle" data-safe-toggle aria-pressed="false">
+            <i class="ph ph-crop" aria-hidden="true"></i>
+            <span data-i18n="extensions.coverSafe"></span>
+          </button>
+        </div>
+
+        <div class="ve-stage" data-safe="off">
+          <article class="ve-cover" data-format="wide" data-tone="light">
+            <span class="ve-cover__safe" aria-hidden="true"></span>
+            <div class="ve-cover__top">
+              <div>
+                <span class="ve-cover__kicker"><i class="ph-fill ph-star-four" aria-hidden="true"></i><span data-i18n="extensions.coverKicker"></span></span>
+                <p class="ve-cover__issue" data-i18n="extensions.coverIssue"></p>
+              </div>
+              <svg class="ve-cover__star" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2 C17.2 10.4 18.4 13.6 30 16 C18.4 18.4 17.2 21.6 16 30 C14.8 21.6 13.6 18.4 2 16 C13.6 13.6 14.8 10.4 16 2 Z" />
+              </svg>
+            </div>
+            <div class="ve-cover__body">
+              <h3 class="ve-cover__headline" data-i18n="extensions.coverHeadline"></h3>
+              <hr class="ve-cover__rule" />
+              <p class="ve-cover__deck" data-i18n="extensions.coverDeck"></p>
+            </div>
+            <div class="ve-cover__foot">
+              <span>frontpost.net</span>
+              <span data-i18n="extensions.coverFoot"></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02 产品内亮点模块 -->
+      <section class="ve-section" id="signal">
+        <div class="ve-section-head">
+          <h2><span class="ve-index" aria-hidden="true">02</span><span data-i18n="extensions.signalTitle"></span></h2>
+          <p data-i18n="extensions.signalDesc"></p>
+        </div>
+
+        <div class="ve-toolbar">
+          <div class="ve-field">
+            <span data-i18n="extensions.signalState"></span>
+            <div class="ve-segmented" role="group" data-i18n-aria-label="extensions.signalState" aria-label="状态">
+              <button type="button" data-signal-state="default" aria-pressed="true" data-i18n="extensions.stateDefault"></button>
+              <button type="button" data-signal-state="read" aria-pressed="false" data-i18n="extensions.stateRead"></button>
+              <button type="button" data-signal-state="saved" aria-pressed="false" data-i18n="extensions.stateSaved"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ve-signal-grid">
+          <article class="ve-signal" data-state="default" aria-live="polite">
+            <div class="ve-signal__head">
+              <i class="ph-fill ph-star-four" aria-hidden="true"></i>
+              <span data-i18n="extensions.signalKicker"></span>
+            </div>
+            <h3 class="ve-signal__title" data-i18n="extensions.signalHeadline"></h3>
+            <p class="ve-signal__body" data-i18n="extensions.signalBody"></p>
+            <div class="ve-signal__meta">
+              <a class="ve-signal__cite" href="#signal" aria-label="引用 1">1</a>
+              <span data-i18n="extensions.signalSource"></span>
+            </div>
+            <div class="ve-signal__actions">
+              <button type="button" class="ve-signal__save" data-signal-toggle="saved">
+                <i class="ph ph-bookmark-simple" aria-hidden="true"></i>
+                <span data-i18n="extensions.saveLabel"></span>
+              </button>
+            </div>
+          </article>
+
+          <aside class="ve-signal-note">
+            <h3 data-i18n="extensions.signalNoteTitle"></h3>
+            <p data-i18n="extensions.signalNoteBody"></p>
+            <p data-i18n="extensions.signalNoteTokens"></p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 03 营销首屏 -->
+      <section class="ve-section" id="heroshot">
+        <div class="ve-section-head">
+          <h2><span class="ve-index" aria-hidden="true">03</span><span data-i18n="extensions.heroTitleSec"></span></h2>
+          <p data-i18n="extensions.heroDesc"></p>
+        </div>
+
+        <div class="ve-heroshot">
+          <div class="ve-heroshot__grid">
+            <div>
+              <p class="ve-heroshot__kicker" data-i18n="extensions.heroKicker"></p>
+              <h3 class="ve-heroshot__title" data-i18n="extensions.heroHeadline"></h3>
+              <p class="ve-heroshot__body" data-i18n="extensions.heroBody"></p>
+              <div class="ve-heroshot__actions">
+                <a class="btn btn-primary btn-lg" href="docs.html">
+                  <i class="ph ph-file-text" aria-hidden="true"></i>
+                  <span data-i18n="extensions.heroCta"></span>
+                </a>
+                <a class="btn btn-outline btn-lg" href="visual-extensions.html#rules">
+                  <i class="ph ph-list-checks" aria-hidden="true"></i>
+                  <span data-i18n="extensions.heroCtaRules"></span>
+                </a>
+              </div>
+              <p class="ve-heroshot__meta" data-i18n="extensions.heroMeta"></p>
+            </div>
+
+            <div class="ve-mock" aria-hidden="true">
+              <div class="ve-mock__rail"><span></span><span></span><span></span><span></span></div>
+              <div class="ve-mock__body">
+                <div class="ve-mock__row is-lead"><b></b><i></i><i></i></div>
+                <div class="ve-mock__row"><b></b><i></i></div>
+                <div class="ve-mock__row"><b></b><i></i><i></i></div>
+                <div class="ve-mock__composer"><span></span><em></em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 动效签名 -->
+      <section class="ve-section" id="motion">
+        <div class="ve-section-head">
+          <h2><span class="ve-index" aria-hidden="true">04</span><span data-i18n="extensions.motionTitle"></span></h2>
+          <p data-i18n="extensions.motionDesc"></p>
+        </div>
+
+        <div class="ve-motion-grid">
+          <article class="ve-motion-card">
+            <h3 data-i18n="extensions.motionSpark"></h3>
+            <div class="ve-motion-stage" data-motion-stage>
+              <span class="ve-spark-halo" aria-hidden="true"></span>
+              <svg class="ve-spark" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2 C17.2 10.4 18.4 13.6 30 16 C18.4 18.4 17.2 21.6 16 30 C14.8 21.6 13.6 18.4 2 16 C13.6 13.6 14.8 10.4 16 2 Z" />
+              </svg>
+            </div>
+            <div class="ve-motion-actions">
+              <p data-i18n="extensions.motionSparkNote"></p>
+              <button type="button" class="ve-toggle" data-motion-play>
+                <i class="ph ph-play" aria-hidden="true"></i>
+                <span data-i18n="extensions.motionReplay"></span>
+              </button>
+            </div>
+          </article>
+
+          <article class="ve-motion-card">
+            <h3 data-i18n="extensions.motionImage"></h3>
+            <div class="ve-motion-stage" data-motion-stage>
+              <div class="ve-reveal"><div class="ve-reveal__image"></div></div>
+            </div>
+            <div class="ve-motion-actions">
+              <p data-i18n="extensions.motionImageNote"></p>
+              <button type="button" class="ve-toggle" data-motion-play>
+                <i class="ph ph-play" aria-hidden="true"></i>
+                <span data-i18n="extensions.motionReplay"></span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05 规范 -->
+      <section class="ve-section" id="rules">
+        <div class="ve-section-head">
+          <h2><span class="ve-index" aria-hidden="true">05</span><span data-i18n="extensions.rulesTitle"></span></h2>
+          <p data-i18n="extensions.rulesDesc"></p>
+        </div>
+
+        <table class="ve-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="extensions.ruleScenario"></th>
+              <th scope="col" data-i18n="extensions.ruleImpl"></th>
+              <th scope="col" data-i18n="extensions.ruleFallback"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="extensions.row1Scenario"></th>
+              <td data-i18n="extensions.row1Impl"></td>
+              <td data-i18n="extensions.row1Fallback"></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="extensions.row2Scenario"></th>
+              <td data-i18n="extensions.row2Impl"></td>
+              <td data-i18n="extensions.row2Fallback"></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="extensions.row3Scenario"></th>
+              <td data-i18n="extensions.row3Impl"></td>
+              <td data-i18n="extensions.row3Fallback"></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 06 负面清单 -->
+      <section class="ve-section" id="avoid">
+        <div class="ve-section-head">
+          <h2><span class="ve-index" aria-hidden="true">06</span><span data-i18n="extensions.avoidTitle"></span></h2>
+          <p data-i18n="extensions.avoidDesc"></p>
+        </div>
+        <ul class="ve-avoid">
+          <li data-i18n="extensions.avoid1"></li>
+          <li data-i18n="extensions.avoid2"></li>
+          <li data-i18n="extensions.avoid3"></li>
+          <li data-i18n="extensions.avoid4"></li>
+        </ul>
+      </section>
+
+      <footer class="ve-section">
+        <p class="ve-lede" data-i18n="extensions.footerNote"></p>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/dist/umd/i18next.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/i18next-browser-languagedetector@8.0.0/i18nextBrowserLanguageDetector.min.js"></script>
+    <script src="assets/phosphor-icons.js"></script>
+    <script src="assets/app.js"></script>
+    <script>
+      (function () {
+        var cover = document.querySelector('.ve-cover');
+        var stage = document.querySelector('.ve-stage');
+
+        function pressedGroup(container, active) {
+          container.querySelectorAll('button').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button === active));
+          });
+        }
+
+        var formatGroup = document.querySelector('[data-format]').parentElement;
+        formatGroup.addEventListener('click', function (event) {
+          var button = event.target.closest('button[data-format]');
+          if (!button) return;
+          cover.setAttribute('data-format', button.getAttribute('data-format'));
+          pressedGroup(formatGroup, button);
+        });
+
+        var toneButton = document.querySelector('[data-tone-toggle]');
+        toneButton.addEventListener('click', function () {
+          var dark = cover.getAttribute('data-tone') !== 'dark';
+          cover.setAttribute('data-tone', dark ? 'dark' : 'light');
+          toneButton.setAttribute('aria-pressed', String(dark));
+        });
+
+        var safeButton = document.querySelector('[data-safe-toggle]');
+        safeButton.addEventListener('click', function () {
+          var on = stage.getAttribute('data-safe') !== 'on';
+          stage.setAttribute('data-safe', on ? 'on' : 'off');
+          safeButton.setAttribute('aria-pressed', String(on));
+        });
+
+        var signal = document.querySelector('.ve-signal');
+        var stateGroup = document.querySelector('[data-signal-state]').parentElement;
+        stateGroup.addEventListener('click', function (event) {
+          var button = event.target.closest('button[data-signal-state]');
+          if (!button) return;
+          signal.setAttribute('data-state', button.getAttribute('data-signal-state'));
+          pressedGroup(stateGroup, button);
+        });
+
+        document.querySelector('[data-signal-toggle]').addEventListener('click', function () {
+          var saved = signal.getAttribute('data-state') === 'saved';
+          signal.setAttribute('data-state', saved ? 'default' : 'saved');
+          pressedGroup(stateGroup, stateGroup.querySelector(saved ? '[data-signal-state="default"]' : '[data-signal-state="saved"]'));
+        });
+
+        document.querySelectorAll('[data-motion-play]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var card = button.closest('.ve-motion-card');
+            var target = card.querySelector('[data-motion-stage]');
+            target.classList.remove('is-playing');
+            void target.offsetWidth;
+            target.classList.add('is-playing');
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
