@@ -150,8 +150,6 @@
 | `tokens/design-tokens.json` | 升级为 2.0.0：`color.light/dark/accentThemes`、`radius`、`space`、`font`（双声部）、`typeScale`（含三档字号）、`motion`、`shadow.light/dark`、`breakpoint`、`layout`、`layer`、`opacity`、`focus`、`state` |
 | `tokens/tokens.css` | 新增：由 JSON 派生的唯一 CSS Token 层，含明/暗、三主题强调色、字号三档 |
 | `assets/styles.css` | 删除三处重复的手写 Token 声明，改为 `@import` Token 层；主按钮改用 `--brand-fill/--on-brand`；修复未定义的 `--shadow-soft`；导航链接禁止折行 |
-| `assets/visual-extensions.css` | 新增：视觉扩展套件的组合样式（封面 / 亮点模块 / 首屏 / 动效 / 规范表）与降级 |
-| `visual-extensions.html` | 新增：可交互视觉扩展 demo 页（比例、明暗底、安全区、状态切换、动效重播） |
 | `docs/design-philosophy.md` | 字体态度改为双声部模型，明确 serif 的允许范围 |
 | `docs/visual-language.md` | 重写色彩（品牌角色、信号色、状态色、三档强调色、暗色）、字体与字号层级、负字距规则、动效时长 |
 | `docs/motion-easing.md` | 时长与曲线改为产品实际值，补图片揭示、骨架 shimmer、降级契约 |
@@ -160,5 +158,5 @@
 | `docs/internationalization-accessibility.md` | 暗色改为石墨中性 + 品牌点缀；新增 RTL 实现契约与焦点/禁用/触控规格表 |
 | `docs.html` | 墨色层级与产品值对齐，新增状态色分组，导航与侧栏接入视觉扩展 |
 | `index.html` | 导航新增视觉扩展入口；`theme-color` 暗色改为 `#111318` |
-| `README.md` | 目录结构补 `tokens/tokens.css`、`visual-extensions.html`、审计文档与页面能力 |
+| `README.md` | 目录结构补 `tokens/tokens.css` 与审计文档 |
 | `locales/{zh,en,ar}/common.json` | 新增 68 个键（导航 + 视觉扩展页），补 `docs.textActionsTitle` 的英文缺项 |

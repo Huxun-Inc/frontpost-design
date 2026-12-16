@@ -33,7 +33,6 @@ AI 专注于提炼论文/新闻重点、解释方法贡献、生成速读摘要�
 ```
 ├── index.html                 # 首页（极简入口 + 使命展示）
 ├── docs.html                  # 设计系统文档站
-├── visual-extensions.html     # 视觉扩展套件（封面 / 亮点模块 / 首屏 / 动效 demo）
 ├── brand/                     # 品牌设计资产与规范页
 │   ├── frontpost-brand-design.html
 │   ├── frontpost-star-teal.svg
@@ -43,7 +42,6 @@ AI 专注于提炼论文/新闻重点、解释方法贡献、生成速读摘要�
 │   └── png/                   # 导出 PNG（light / dark × 16–1024）
 ├── assets/
 │   ├── styles.css             # 设计系统样式（Token 见 tokens/tokens.css）
-│   ├── visual-extensions.css  # 视觉扩展套件的组合样式
 │   ├── app.js                 # 交互逻辑
 │   └── globe.lottie.json      # 地球动画资源
 ├── locales/                   # 多语言资源（zh / en / ar）
@@ -74,7 +72,6 @@ AI 专注于提炼论文/新闻重点、解释方法贡献、生成速读摘要�
 - 沉浸式首页，首屏聚焦核心信息，下滑自然过渡到使命愿景
 - 左侧可展开目录的文档站，支持锚点定位和搜索过滤
 - 常用组件动态 demo（Paper Card、Summary Block、Command Bar 等）
-- 视觉扩展套件：编辑封面（16:9 / 1:1 / 9:16、明暗底、安全区）、产品内亮点模块、营销首屏、动效签名
 - 完整页面案例模板（移动端、桌面端、注册引导等）
 - i18next 多语言切换（中文、英文、阿拉伯语）
 - 暗黑模式与 RTL 支持
