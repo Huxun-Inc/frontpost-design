@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="创建关注点并设定每日 08:00 后，简报面板顶部出现新一期内容">
+  <title>创建关注点并设定每日 08:00 后，简报面板顶部出现新一期内容</title>
+  <style>:root{--ill-paper:#F7F7F5; --ill-surface:#FFFFFF; --ill-muted:#F0F1EF; --ill-mutedStrong:#E8EAE7; --ill-line:#D7D8D4; --ill-lineStrong:#9A9E98; --ill-plateLine:rgba(247, 247, 245, 0.14); --ill-ink:#1F3238; --ill-inkSoft:#6B716F; --ill-inkFaint:#9A9E98; --ill-onInk:#F7F7F5; --ill-accent:#A8DDDC; --ill-accentWash:rgba(168, 221, 220, 0.34); --ill-accentInk:#1F6E6C; --ill-inkPlate:#264653; --ill-brand:#264653; --ill-proof:#B75D46; --ill-proofWash:rgba(183, 93, 70, 0.12); --ill-moss:#2F9E6E; --ill-mossWash:rgba(47, 158, 110, 0.14); --ill-ochre:#C99B3B; --ill-ochreWash:rgba(201, 155, 59, 0.16);}</style>
+  <defs>
+    <filter id="ill-lift" x="-16%" y="-18%" width="132%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1F3238" flood-opacity="0.09"/>
+    </filter>
+    <filter id="ill-lift-sm" x="-20%" y="-24%" width="140%" height="152%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.4" flood-color="#1F3238" flood-opacity="0.126"/>
+    </filter>
+    <radialGradient id="ill-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="rgba(168, 221, 220, 0.55)"/>
+      <stop offset="100%" stop-color="rgba(168, 221, 220, 0)"/>
+    </radialGradient>
+    <marker id="ill-arrow-brand-light" markerWidth="10" markerHeight="10" refX="8.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.8 1.4 L8.4 5 L1.8 8.6" fill="none" stroke="var(--ill-brand)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="ill-arrow-proof-light" markerWidth="10" markerHeight="10" refX="8.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.8 1.4 L8.4 5 L1.8 8.6" fill="none" stroke="var(--ill-proof)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="ill-arrow-ink-light" markerWidth="10" markerHeight="10" refX="8.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.8 1.4 L8.4 5 L1.8 8.6" fill="none" stroke="var(--ill-inkFaint)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <ellipse cx="300" cy="258" rx="168" ry="120" fill="url(#ill-glow)" opacity="0.85"/>
+  <rect x="246" y="190" width="120" height="112" rx="13" fill="var(--ill-surface)" stroke="var(--ill-line)" stroke-width="1.4" filter="url(#ill-lift)"/>
+  <text x="260" y="214" fill="var(--ill-ink)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="660" text-anchor="start" opacity="1">关注点</text>
+  <path d="M 260 223 L 352 223" stroke="var(--ill-line)" stroke-width="1" opacity="1" stroke-linecap="round" fill="none"/>
+  <rect x="260" y="236" width="74" height="5.5" rx="2.75" fill="var(--ill-ink)" opacity="0.52"/>
+  <rect x="260" y="250" width="88" height="5" rx="2.5" fill="var(--ill-inkSoft)" opacity="0.3"/>
+  <rect x="260" y="263" width="60" height="5" rx="2.5" fill="var(--ill-inkSoft)" opacity="0.24"/>
+  <rect x="260" y="278" width="48" height="12" rx="6" fill="var(--ill-accent)"/>
+  <ellipse cx="206" cy="332" rx="24" ry="5.4" fill="var(--ill-ink)" opacity="0.1"/>
+  <path d="M 197.8325 273 L 199.763 303 L 198.35 327.9" fill="none" stroke="var(--ill-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 196.1 327.9 h 6.00" stroke="var(--ill-ink)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 214.1675 273 L 212.237 303 L 213.65 327.9" fill="none" stroke="var(--ill-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 211.4 327.9 h 6.00" stroke="var(--ill-ink)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 188.972 235.5 L 210.77228898867673 241.06753087195568 L 255 264" fill="none" stroke="var(--ill-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="255" cy="264" r="2.6" fill="var(--ill-ink)" opacity="1"/>
+  <path d="M 186.2 231 C 183.5 246 188 255 191.15 273 L 220.85 273 C 224 255 228.5 246 225.8 231 C 215.9 225 196.1 225 186.2 231 Z" fill="var(--ill-paper)" stroke="var(--ill-ink)" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="193.85" y="244.5" width="16.200000000000003" height="3.9000000000000004" rx="1.9500000000000002" fill="var(--ill-accentInk)" opacity="0.85"/>
+  <path d="M 207.125 228 L 208.7 213.9" stroke="var(--ill-ink)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="208.7" cy="204" r="12.299999999999999" fill="var(--ill-paper)" stroke="var(--ill-ink)" stroke-width="3"/>
+  <path d="M 188.9 200.4 C 188 187.5 224.9 187.5 224.45 197.7 C 215 193.5 201.5 194.4 188.9 200.4 Z" fill="var(--ill-ink)"/>
+  <circle cx="184.85" cy="194.1" r="5.4" fill="var(--ill-ink)"/>
+  <path d="M 223.028 235.5 L 238.03214434495342 252.26680209449023 L 253 282" fill="none" stroke="var(--ill-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="253" cy="282" r="2.6" fill="var(--ill-ink)" opacity="1"/>
+  <path d="M 253 274.5 L 253 289.5" stroke="var(--ill-ink)" stroke-width="1.6250000000000002" stroke-linecap="round"/>
+  <rect x="150" y="136" width="68.5" height="25" rx="12.5" fill="var(--ill-surface)" stroke="var(--ill-line)" stroke-width="1.2" opacity="1" filter="url(#ill-lift-sm)"/>
+  <circle cx="163" cy="148.5" r="3" fill="var(--ill-proof)" opacity="1"/>
+  <text x="173" y="152.64" fill="var(--ill-ink)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11.5" font-weight="560" text-anchor="start" opacity="1">关注点</text>
+  <rect x="250" y="156" width="67.45" height="22" rx="11" fill="var(--ill-surface)" stroke="var(--ill-line)" stroke-width="1.2" opacity="1"/>
+  <text x="258" y="170.78" fill="var(--ill-inkSoft)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="560" text-anchor="start" opacity="1">每日 08:00</text>
+  <rect x="452" y="76" width="556" height="248" rx="16" fill="var(--ill-surface)" stroke="var(--ill-line)" stroke-width="1.4" filter="url(#ill-lift)"/>
+  <circle cx="474" cy="96" r="3.4" fill="var(--ill-proof)" opacity="0.85"/>
+  <circle cx="487" cy="96" r="3.4" fill="var(--ill-ochre)" opacity="0.85"/>
+  <circle cx="500" cy="96" r="3.4" fill="var(--ill-moss)" opacity="0.85"/>
+  <text x="522" y="100.5" fill="var(--ill-ink)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="12.5" font-weight="620" text-anchor="start" opacity="1">今日简报</text>
+  <text x="582" y="100.5" fill="var(--ill-inkFaint)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11" font-weight="500" text-anchor="start" opacity="1">08:00</text>
+  <text x="990" y="100.5" fill="var(--ill-inkSoft)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="11" font-weight="520" text-anchor="end" opacity="1">新一期</text>
+  <path d="M 470 112 L 990 112" stroke="var(--ill-line)" stroke-width="1" opacity="1" stroke-linecap="round" fill="none"/>
+  <rect x="464" y="128" width="532" height="34" rx="8" fill="var(--ill-accentWash)"/>
+  <circle cx="473" cy="145" r="3" fill="var(--ill-ink)" opacity="1"/>
+  <text x="484" y="149.2" fill="var(--ill-ink)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="12" font-weight="620" text-anchor="start" opacity="1">扩散模型与采样</text>
+  <text x="944" y="149" fill="var(--ill-inkFaint)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="500" text-anchor="end" opacity="1">2</text>
+  <circle cx="473" cy="183" r="3" fill="var(--ill-inkFaint)" opacity="0.6"/>
+  <text x="484" y="187.2" fill="var(--ill-inkSoft)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="12" font-weight="500" text-anchor="start" opacity="1">蛋白质结构预测</text>
+  <text x="944" y="187" fill="var(--ill-inkFaint)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="500" text-anchor="end" opacity="1">1</text>
+  <circle cx="473" cy="221" r="3" fill="var(--ill-inkFaint)" opacity="0.6"/>
+  <text x="484" y="225.2" fill="var(--ill-inkSoft)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="12" font-weight="500" text-anchor="start" opacity="1">推理成本与缓存</text>
+  <text x="944" y="225" fill="var(--ill-inkFaint)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="500" text-anchor="end" opacity="1">1</text>
+  <circle cx="473" cy="259" r="3" fill="var(--ill-inkFaint)" opacity="0.6"/>
+  <text x="484" y="263.2" fill="var(--ill-inkSoft)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="12" font-weight="500" text-anchor="start" opacity="1">长上下文评测</text>
+  <text x="944" y="263" fill="var(--ill-inkFaint)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif" font-size="10.5" font-weight="500" text-anchor="end" opacity="1">1</text>
+  <g transform="translate(1008 76) scale(1.083)" opacity="1"><path d="M0 -12C1 -5 2 -2 12 0C2 2 1 5 0 12C-1 5 -2 2 -12 0C-2 -2 -1 -5 0 -12Z" fill="var(--ill-proof)"/></g>
+  <path d="M 380 246 H 397 Q 409 246 409 234 V 212 Q 409 200 421 200 H 438" fill="none" stroke="var(--ill-brand)" stroke-width="2.2" stroke-linecap="round" opacity="0.9" marker-end="url(#ill-arrow-brand-light)"/>
+</svg>

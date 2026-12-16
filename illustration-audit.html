@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freefall 参考拆解 · 插画精选审计</title>
+<style>
+  :root{
+    --paper:#FBFAF8; --card:#fff; --line:#E7E4DF; --ink:#0B0B0C; --gray:#6E6B66;
+    --faint:#8A857E; --coral:#EC5B2A; --coral-tint:#FBE9E1; --green:#3FA37A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:56px 28px 96px}
+  h1{font-size:44px;line-height:1.12;letter-spacing:-1.2px;margin:0 0 14px;font-weight:800}
+  h2{font-size:24px;letter-spacing:-.4px;margin:64px 0 8px;font-weight:750}
+  h3{font-size:16px;margin:28px 0 6px;font-weight:700}
+  p{margin:8px 0;color:var(--gray)}
+  .lead{font-size:17px;color:var(--gray);max-width:64ch}
+  .kpis{display:flex;gap:28px;margin:24px 0 8px;flex-wrap:wrap}
+  .kpi b{display:block;font-size:30px;letter-spacing:-.6px;color:var(--coral);font-weight:800}
+  .kpi span{font-size:12px;color:var(--faint)}
+  .rule{height:1px;background:var(--line);margin:40px 0}
+  figure{margin:0}
+  figure img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+  figcaption{font-size:12px;color:var(--faint);margin-top:6px}
+  .refs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .refs .wide{grid-column:1/-1}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0 6px}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--faint);margin-right:6px}
+  .tag.bad{color:#B4442A;border-color:#F0C9BC;background:#FBEDE8}
+  .tag.good{color:#2C7A5C;border-color:#CBE6D9;background:#EAF6F0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);font-weight:600}
+  td b{font-weight:650}
+  code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#F3F1EC;padding:1px 5px;border-radius:4px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px}
+  .card h3{margin:2px 0 8px}
+  .card p{margin:6px 0;font-size:13px}
+  .why{color:var(--ink);font-size:13.5px}
+  .meta{font-size:12px;color:var(--faint)}
+  .note{background:var(--coral-tint);border:1px solid #F3D3C6;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#7A3A24}
+  a{color:var(--coral)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>参考拆解与插画精选</h1>
+  <p class="lead">先把 freefall 的真实资产逐张拆开，再回头审计我们自己画的 163 张：结论是那一批没有一张能称为"参考 freefall"，已全部撤下，只按参考重做 8 张。</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>10</b><span>拉取的 freefall 资产</span></div>
+    <div class="kpi"><b>8</b><span>重做并保留</span></div>
+    <div class="kpi"><b>155</b><span>撤下</span></div>
+    <div class="kpi"><b>77 KB</b><span>16 个文件合计</span></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h2>1 · freefall 原图（证据）</h2>
+  <p>全部来自 <code>github.com/walidboulanouar/freefall</code> 的 <code>assets/</code>，本地原图见 <code>docs/assets/freefall/</code>。下面每张都是裁切，不是重绘。</p>
+
+  <div class="refs">
+    <figure class="wide">
+      <img src="assets/freefall/full-how-it-works.png" alt="freefall how it works 原图">
+      <figcaption>full-how-it-works.png · 1600×900 —— 卡片网格 + 珊瑚折线 + 行内标签，最接近帮助文档需求的一张</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/freefall/howit-arrows.png" alt="箭头与行内标签裁切">
+      <figcaption>howit-arrows.png —— 1.5px 珊瑚折线、实心小三角；标签是贴线的灰字，无底色；深色块里等宽命令行 + 右侧 <code>running</code></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/freefall/howit-stat.png" alt="数字节拍裁切">
+      <figcaption>howit-stat.png —— 唯一的大字号数据：珊瑚数字 + 两行灰色对照值</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/freefall/modes-stage.png" alt="三栏同构裁切">
+      <figcaption>modes-stage.png —— 三栏同构：三张卡的产品窗完全一样，只换一个叠加物</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/freefall/compare-column.png" alt="抬升列裁切">
+      <figcaption>compare-column.png —— 抬升列：白卡 + 珊瑚 1px 描边 + 浅绿胶囊对勾</figcaption>
+    </figure>
+    <figure class="wide">
+      <img src="assets/freefall/hero-trail.png" alt="hero 轨迹裁切">
+      <figcaption>hero-trail.png —— 点线轨迹落到具体一行，末端是光标胶囊；全图没有任何人物插画</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/freefall/states-card.png" alt="暗色状态卡裁切">
+      <figcaption>states-card.png —— 暗色状态：发光标记 + 色点胶囊 + 一句行为</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/freefall/hero-type.png" alt="hero 文字裁切">
+      <figcaption>hero-type.png —— 极紧字距的大标题 + 两行灰色说明，左对齐留白</figcaption>
+    </figure>
+  </div>
+
+  <h2>2 · 我们的 163 张：哪些是自造的</h2>
+  <table>
+    <tr><th>我们的做法</th><th>参考的实际做法</th><th>判定</th></tr>
+    <tr><td>①②③ 编号徽章表达步骤顺序</td><td>顺序由珊瑚折线箭头表达，全图无编号</td><td><span class="tag bad">虚构</span></td></tr>
+    <tr><td>青绿主色 + 赭/苔/砖四色语义色板</td><td>单一珊瑚强调色 + 黑白灰 + 发丝线</td><td><span class="tag bad">虚构</span></td></tr>
+    <tr><td>星芒 ★ 作为"信号"符号</td><td>没有星芒；唯一标记是水滴叶片</td><td><span class="tag bad">虚构</span></td></tr>
+    <tr><td>7 种姿态的人物插画承担叙事</td><td>完全不画人，靠光标与头像圆点表达</td><td><span class="tag bad">虚构</span></td></tr>
+    <tr><td>每张固定「2 栏 + 1 箭头 + 1 高亮行」</td><td>至少 4 种构图：错位网格 / 三栏同构 / 抬升列 / 状态卡</td><td><span class="tag bad">套模板</span></td></tr>
+    <tr><td>163 张覆盖每个锚点</td><td>参考只有 5 张功能图 + 4 张产品图</td><td><span class="tag bad">过量</span></td></tr>
+  </table>
+  <div class="note">结论：撤下全部 163 张。不做"保留大部分、修一部分"的妥协。</div>
+
+  <h2>3 · 前后对照</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/before/paper-signal-getting-started.svg" alt="撤下的 Paper Signal 版本（/help/getting-started）">
+      <figcaption><span class="tag bad">撤下</span>Paper Signal：编号徽章、青绿主色、星芒、人物伸手，480×336 固定卡槽</figcaption>
+    </figure>
+    <figure>
+      <img src="illustrations/curated/fp-help-getting-started-light.svg" alt="重做版（/help/getting-started）">
+      <figcaption><span class="tag good">保留</span>重做：错位卡片网格 + 珊瑚折线 + 行内标签 + 唯一深色规划块</figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img src="assets/before/legacy-guide.webp" alt="生产环境原来的手绘横幅">
+      <figcaption><span class="tag">更早</span>原来的 1800×600 手绘横幅（已不在帮助页使用）</figcaption>
+    </figure>
+    <figure>
+      <img src="illustrations/curated/fp-help-rss-light.svg" alt="重做版（/help/rss）">
+      <figcaption><span class="tag good">保留</span>重做：左文右产品窗 + 点线轨迹落到具体一行</figcaption>
+    </figure>
+  </div>
+
+  <h2>4 · 保留的 8 张</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>1 · /help/getting-started</h3>
+      <img src="illustrations/curated/fp-help-getting-started-light.svg" alt="getting-started 插画">
+      <p class="why">解释：来源 + 关注点 → 规划 → 一期简报，以及你随时可以改。</p>
+      <p class="meta">借鉴：错位卡片网格、珊瑚折线、行内灰标签、唯一深色命令行。</p>
+    </div>
+    <div class="card">
+      <h3>2 · /help/rss</h3>
+      <img src="illustrations/curated/fp-help-rss-light.svg" alt="rss 插画">
+      <p class="why">解释：一个私有地址被粘进阅读器，变成一列条目。</p>
+      <p class="meta">借鉴：hero 左文右窗 + 点线轨迹 + 浮起胶囊。</p>
+    </div>
+    <div class="card">
+      <h3>3 · /help/languages</h3>
+      <img src="illustrations/curated/fp-help-languages-light.svg" alt="languages 插画">
+      <p class="why">解释：界面语言、内容语言、方向是三个独立设置。</p>
+      <p class="meta">借鉴：三栏同构，同一份设置窗，每次只高亮一行。</p>
+    </div>
+    <div class="card">
+      <h3>4 · /help/reading-levels</h3>
+      <img src="illustrations/curated/fp-help-reading-levels-light.svg" alt="reading levels 插画">
+      <p class="why">解释：同一段结论的四种深浅，信息量随档位增加。</p>
+      <p class="meta">借鉴：一行等宽卡片 + 卡内短句，无仪表盘、无进度环。</p>
+    </div>
+    <div class="card">
+      <h3>5 · /help/mcp</h3>
+      <img src="illustrations/curated/fp-help-mcp-light.svg" alt="mcp 插画">
+      <p class="why">解释：助手能读三条、不能写不能删，以及各自意味着什么。</p>
+      <p class="meta">借鉴：表格 + 珊瑚描边抬升卡 + 绿勾胶囊 + 一行禁用。</p>
+    </div>
+    <div class="card">
+      <h3>6 · /help/email-delivery</h3>
+      <img src="illustrations/curated/fp-help-email-delivery-light.svg" alt="email delivery 插画">
+      <p class="why">解释：选定时间后，简报落进同一个收件箱。</p>
+      <p class="meta">借鉴：产品窗切片 + 单行高亮 + 时间胶囊。</p>
+    </div>
+    <div class="card">
+      <h3>7 · /use-cases/*#flow</h3>
+      <img src="illustrations/curated/fp-usecase-flow-light.svg" alt="use case flow 插画">
+      <p class="why">解释：一条工作流的四步，以及随时可以回到提问。</p>
+      <p class="meta">借鉴：折线箭头 + 底部回流虚线 + 压线标签。</p>
+    </div>
+    <div class="card">
+      <h3>8 · /about</h3>
+      <img src="illustrations/curated/fp-about-light.svg" alt="about 插画">
+      <p class="why">解释：每周数百篇与每周五篇之间的落差。</p>
+      <p class="meta">借鉴：珊瑚大数字 + 灰注 + 跨空白的点线。</p>
+    </div>
+  </div>
+
+  <h3>暗色</h3>
+  <div class="refs">
+    <figure><img src="illustrations/curated/fp-help-getting-started-dark.svg" alt="暗色版 getting-started"></figure>
+    <figure><img src="illustrations/curated/fp-help-mcp-dark.svg" alt="暗色版 mcp"></figure>
+  </div>
+
+  <h2>5 · 撤下与未上线</h2>
+  <table>
+    <tr><th>对象</th><th>数量</th><th>处理</th></tr>
+    <tr><td>Paper Signal 场景 / 横幅 / 状态 spot</td><td>122</td><td>全部撤下，资产不再保留</td></tr>
+    <tr><td>多语变体（zh / zh-Hant / ar）</td><td>全部</td><td>冻结，不再生成</td></tr>
+    <tr><td>frontpost 接入提交</td><td>3</td><td>已 revert，页面回到接入前状态</td></tr>
+    <tr><td>/help/mcp 的 4 张（capabilities 等）</td><td>4</td><td>该页不渲染对应正文，不做</td></tr>
+    <tr><td>/terms、/cookie-policy</td><td>—</td><td>无插画位</td></tr>
+  </table>
+
+  <p class="meta" style="margin-top:28px">字体说明：参考使用自有商用无衬线，仓库中不可得；这里用系统字体栈并收紧字距替代，属替代方案，不是同一字体。</p>
+</div>
+</body>
+</html>
