@@ -867,5 +867,12 @@
   "brand.downloadButton": "Download",
   "brand.pageTitle": "FrontPost Brand Design",
   "brand.pageDescription": "FrontPost brand identity system, logo rules, typography, graphic language, and exported assets.",
-  "docs.textActionsTitle": "Text, buttons and callout labels"
+  "docs.textActionsTitle": "Text, buttons and callout labels",
+  "docs.colorGroupStatus": "Status colours",
+  "docs.statusOk": "Success / synced",
+  "docs.statusOkDesc": "#2F9E6E in light, #3FBF87 in dark. Reserved for completed sync and successful delivery.",
+  "docs.statusWarn": "Warning / caution",
+  "docs.statusWarnDesc": "#C99B3B in light, #D7B45D in dark. Used for pending confirmation, quota and capacity notices.",
+  "docs.statusDown": "Failure / error",
+  "docs.statusDownDesc": "#B75D46 in light, #D59680 in dark. Used for failures, interruptions and errors that need action."
 }

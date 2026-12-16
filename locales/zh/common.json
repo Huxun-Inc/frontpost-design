@@ -867,5 +867,12 @@
   "brand.neumorphicLightCopy": "纸白圆角透明底 + 深海青拟态四芒星，适合 App 图标、浅色启动页和少数高质感品牌展示。",
   "brand.downloadButton": "下载",
   "brand.pageTitle": "FrontPost Brand Design — 前沿邮报品牌设计",
-  "brand.pageDescription": "FrontPost / 前沿邮报品牌设计方案与资产规范。"
+  "brand.pageDescription": "FrontPost / 前沿邮报品牌设计方案与资产规范。",
+  "docs.colorGroupStatus": "状态色",
+  "docs.statusOk": "成功 / 同步",
+  "docs.statusOkDesc": "亮色 #2F9E6E，暗色 #3FBF87。只用于同步完成、投递成功等正向状态。",
+  "docs.statusWarn": "提醒 / 谨慎",
+  "docs.statusWarnDesc": "亮色 #C99B3B，暗色 #D7B45D。用于待确认、额度与容量提醒。",
+  "docs.statusDown": "异常 / 失败",
+  "docs.statusDownDesc": "亮色 #B75D46，暗色 #D59680。用于失败、中断与需要处理的异常。"
 }
