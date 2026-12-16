@@ -25,17 +25,23 @@
 
 ## Web
 
-- 响应式断点：
-- `mobile`: 360-767。
-- `tablet`: 768-1023。
-- `desktop`: 1024-1439。
-- `wide`: 1440+。
+- 响应式断点（max-width，移动优先，与产品 `frontpost/frontend/web/src/style.css` 一致）：
+- `compact`: ≤599。
+- `mobile`: 600–759。
+- `tablet`: 760–899。
+- `laptop`: 900–1119。
+- `desktop`: 1120–1199。
+- `wide`: ≥1200。
+
+断点值以 `tokens/design-tokens.json → breakpoint` 为准（600 / 760 / 900 / 1120 / 1200）。AI 工作区内部还有两档局部断点：1100 收起左侧会话栏、780 退化为单栏，属于该页面的局部覆盖，不进入全局 Token。
 
 布局：
 
 - 窄屏同移动端。
 - 中屏 feed + detail preview。
 - 宽屏三栏：导航 / feed / reader。
+
+容器：产品页面主容器 `1180px`（`--container`）；设计站文档容器可略窄，但组件 demo 必须按 1180 校验。
 
 Web 特性：
 

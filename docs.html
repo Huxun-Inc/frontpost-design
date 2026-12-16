@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="FrontPost Design 设计系统文档 — 前沿邮报设计规范、组件演示和页面案例。" />
     <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17282E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
     <title>FrontPost Design — 设计文档</title>
     <link rel="icon" href="brand/png/light/frontpost-logo-light-64.png" sizes="64x64" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +31,7 @@
         <nav class="navbar-nav site-nav" aria-label="主导航" data-i18n-aria-label="landing.navAria">
           <a href="index.html#mission" class="nav-link" data-i18n="landing.navPhilosophy"></a>
           <a href="docs.html" class="nav-link is-active" aria-current="page" data-i18n="landing.navComponents"></a>
+          <a href="visual-extensions.html" class="nav-link" data-i18n="landing.navVisual"></a>
           <a href="brand/frontpost-brand-design.html" class="nav-link" data-i18n="landing.navPages"></a>
         </nav>
 
@@ -132,6 +133,13 @@
             <a href="#pages-detail" data-nav-item><i class="ph ph-article"></i> <span data-i18n="docs.navDetailPage"></span></a>
             <a href="#pages-copilot" data-nav-item><i class="ph ph-robot"></i> <span data-i18n="docs.navCopilotPage"></span></a>
             <a href="#pages-onboarding" data-nav-item><i class="ph ph-rocket-launch"></i> <span data-i18n="docs.navOnboardingPage"></span></a>
+          </details>
+
+          <details open data-nav-group>
+            <summary><i class="ph ph-sparkle"></i> <span data-i18n="landing.navVisual"></span></summary>
+            <a href="visual-extensions.html"><i class="ph ph-image-square"></i> <span data-i18n="extensions.coverTitle"></span></a>
+            <a href="visual-extensions.html#signal"><i class="ph ph-star-four"></i> <span data-i18n="extensions.signalTitle"></span></a>
+            <a href="visual-extensions.html#motion"><i class="ph ph-play-circle"></i> <span data-i18n="extensions.motionTitle"></span></a>
           </details>
         </div>
       </aside>
@@ -331,18 +339,18 @@
                 <h4 class="ink-column-title" data-i18n="docs.inkLightMode"></h4>
                 <div class="ink-level-grid">
                   <div class="ink-level-item">
-                    <span class="ink-level-swatch" style="background: #1A1A1A;"></span>
+                    <span class="ink-level-swatch" style="background: #1F3238;"></span>
                     <div class="ink-level-info">
                       <strong data-i18n="docs.inkPrimary"></strong>
-                      <code>#1A1A1A</code>
+                      <code>#1F3238</code>
                       <p data-i18n="docs.inkPrimaryDesc"></p>
                     </div>
                   </div>
                   <div class="ink-level-item">
-                    <span class="ink-level-swatch" style="background: #4A4A4A;"></span>
+                    <span class="ink-level-swatch" style="background: #264653;"></span>
                     <div class="ink-level-info">
                       <strong data-i18n="docs.inkSecondary"></strong>
-                      <code>#4A4A4A</code>
+                      <code>#264653</code>
                       <p data-i18n="docs.inkSecondaryDesc"></p>
                     </div>
                   </div>
@@ -355,10 +363,10 @@
                     </div>
                   </div>
                   <div class="ink-level-item">
-                    <span class="ink-level-swatch" style="background: #AAAAAA;"></span>
+                    <span class="ink-level-swatch" style="background: #9A9E98;"></span>
                     <div class="ink-level-info">
                       <strong data-i18n="docs.inkDisabled"></strong>
-                      <code>#AAAAAA</code>
+                      <code>#9A9E98</code>
                       <p data-i18n="docs.inkDisabledDesc"></p>
                     </div>
                   </div>
@@ -368,18 +376,18 @@
                 <h4 class="ink-column-title" data-i18n="docs.inkDarkMode"></h4>
                 <div class="ink-level-grid">
                   <div class="ink-level-item">
-                    <span class="ink-level-swatch" style="background: #E8E8E8;"></span>
+                    <span class="ink-level-swatch" style="background: #F4F5F3;"></span>
                     <div class="ink-level-info">
                       <strong data-i18n="docs.inkPrimary"></strong>
-                      <code>#E8E8E8</code>
+                      <code>#F4F5F3</code>
                       <p data-i18n="docs.inkPrimaryDesc"></p>
                     </div>
                   </div>
                   <div class="ink-level-item">
-                    <span class="ink-level-swatch" style="background: #BDBDBD;"></span>
+                    <span class="ink-level-swatch" style="background: #D2D5D2;"></span>
                     <div class="ink-level-info">
                       <strong data-i18n="docs.inkSecondary"></strong>
-                      <code>#BDBDBD</code>
+                      <code>#D2D5D2</code>
                       <p data-i18n="docs.inkSecondaryDesc"></p>
                     </div>
                   </div>
@@ -392,10 +400,10 @@
                     </div>
                   </div>
                   <div class="ink-level-item">
-                    <span class="ink-level-swatch" style="background: #555555;"></span>
+                    <span class="ink-level-swatch" style="background: #5C6067;"></span>
                     <div class="ink-level-info">
                       <strong data-i18n="docs.inkDisabled"></strong>
-                      <code>#555555</code>
+                      <code>#5C6067</code>
                       <p data-i18n="docs.inkDisabledDesc"></p>
                     </div>
                   </div>
@@ -544,6 +552,29 @@
                   <strong data-i18n="docs.colorProof"></strong>
                   <code>#B75D46</code>
                   <p data-i18n="docs.colorProofDesc"></p>
+                </div>
+              </div>
+            </div>
+            <div class="palette-showcase-group">
+              <h4 data-i18n="docs.colorGroupStatus"></h4>
+              <div class="color-card-grid is-large">
+                <div class="color-card">
+                  <span class="color-swatch" style="background: #2F9E6E;"></span>
+                  <strong data-i18n="docs.statusOk"></strong>
+                  <code>#2F9E6E</code>
+                  <p data-i18n="docs.statusOkDesc"></p>
+                </div>
+                <div class="color-card">
+                  <span class="color-swatch" style="background: #C99B3B;"></span>
+                  <strong data-i18n="docs.statusWarn"></strong>
+                  <code>#C99B3B</code>
+                  <p data-i18n="docs.statusWarnDesc"></p>
+                </div>
+                <div class="color-card">
+                  <span class="color-swatch" style="background: #B75D46;"></span>
+                  <strong data-i18n="docs.statusDown"></strong>
+                  <code>#B75D46</code>
+                  <p data-i18n="docs.statusDownDesc"></p>
                 </div>
               </div>
             </div>

@@ -1,37 +1,148 @@
 {
+  "$meta": {
+    "version": "2.0.0",
+    "updated": "2026-12-16",
+    "sourceOfTruth": "frontpost@dev frontend/web/src/style.css + frontend/mobile/src/theme.ts",
+    "rule": "先改本文件，再生成 tokens/tokens.css，最后由各端消费；任何端不得自行发明数值。",
+    "modes": ["light", "dark"],
+    "accentThemes": ["frontpost", "lagoon", "ochre"],
+    "typeModes": ["small", "medium", "large"],
+    "notes": [
+      "brand 在本文件中拆成 fill（填充）/ ink（可读墨色）两个角色：产品端 --brand 是 fill，--brand-text 是 ink。",
+      "tokens.css 把 --brand 绑定到 ink，以兼容设计站既有的文字/图标用法；填充一律使用 --brand-fill。"
+    ]
+  },
   "color": {
-    "paper": "#F7F7F5",
-    "paperWarm": "#F3F4F2",
-    "surface": "#FFFFFF",
-    "surfaceMuted": "#F0F1EF",
-    "surfaceHover": "#E8EAE7",
-    "surfaceActive": "#DEE2DD",
-    "ink": "#1F3238",
-    "inkSoft": "#264653",
-    "inkMuted": "#6B716F",
-    "inkFaint": "#9A9E98",
-    "line": "rgba(38, 70, 83, 0.18)",
-    "lineSoft": "rgba(38, 70, 83, 0.1)",
-    "lineStrong": "rgba(38, 70, 83, 0.3)",
-    "brand": "#264653",
-    "brandPress": "#1C343D",
-    "brandSoft": "rgba(168, 221, 220, 0.34)",
-    "brandLine": "rgba(38, 70, 83, 0.22)",
-    "accent": "#A8DDDC",
-    "accentPress": "#7CBFC0",
-    "proof": "#B75D46",
-    "moss": "#6F7B52",
-    "ochre": "#C99B3B",
-    "success": "#6F7B52",
-    "successSoft": "rgba(111, 123, 82, 0.12)",
-    "warning": "#B97824",
-    "warningSoft": "rgba(201, 155, 59, 0.13)",
-    "danger": "#B75D46",
-    "dangerSoft": "rgba(183, 93, 70, 0.12)",
-    "violet": "#736283",
-    "violetSoft": "rgba(115, 98, 131, 0.12)",
-    "warmNote": "#FFF9E8",
-    "warmNoteStrong": "#FFF3C4"
+    "light": {
+      "paper": "#F7F7F5",
+      "paperWarm": "#F3F4F2",
+      "surface": "#FFFFFF",
+      "surfaceMuted": "#F0F1EF",
+      "surfaceHover": "#E8EAE7",
+      "surfaceActive": "#DEE2DD",
+      "ink": "#1F3238",
+      "inkSoft": "#264653",
+      "inkMuted": "#6B716F",
+      "inkFaint": "#9A9E98",
+      "line": "#EDEDEA",
+      "lineSoft": "#EDEDEA",
+      "lineStrong": "#D7D8D4",
+      "brandFill": "#264653",
+      "brandInk": "#264653",
+      "brandPress": "#1C343D",
+      "brandSoft": "rgb(168 221 220 / 34%)",
+      "brandLine": "rgb(38 70 83 / 22%)",
+      "onBrand": "#FFFFFF",
+      "signalFill": "#264653",
+      "signalInk": "#FFFFFF",
+      "signalTrack": "#E3EBE9",
+      "accent": "#A8DDDC",
+      "accentStrong": "#7FC9C8",
+      "notice": "#FFF9E8",
+      "proof": "#B75D46",
+      "ochre": "#C99B3B",
+      "statusOk": "#2F9E6E",
+      "statusOkHigh": "#86CFAE",
+      "statusOkSoft": "rgb(47 158 110 / 14%)",
+      "statusOkInk": "#1F7A52",
+      "statusWarnSoft": "rgb(201 155 59 / 16%)",
+      "statusWarnInk": "#8A6817",
+      "statusDownSoft": "rgb(183 93 70 / 14%)",
+      "statusDownInk": "#94452F"
+    },
+    "dark": {
+      "paper": "#111318",
+      "paperWarm": "#1A1D23",
+      "surface": "#17191F",
+      "surfaceMuted": "#1C1F26",
+      "surfaceHover": "#23262E",
+      "surfaceActive": "#2A2E37",
+      "ink": "#F4F5F3",
+      "inkSoft": "#D2D5D2",
+      "inkMuted": "#7A7A7A",
+      "inkFaint": "#5C6067",
+      "line": "#2D3038",
+      "lineSoft": "#23262D",
+      "lineStrong": "#3A3D46",
+      "brandFill": "#264653",
+      "brandInk": "#A8C4C8",
+      "brandPress": "#345966",
+      "brandSoft": "rgb(38 70 83 / 26%)",
+      "brandLine": "rgb(38 70 83 / 68%)",
+      "onBrand": "#FFFFFF",
+      "signalFill": "#5D98A5",
+      "signalInk": "#111318",
+      "signalTrack": "#27313B",
+      "accent": "#7FA6AA",
+      "accentStrong": "#7FA6AA",
+      "notice": "#1E1B16",
+      "proof": "#D59680",
+      "ochre": "#D7B45D",
+      "statusOk": "#3FBF87",
+      "statusOkHigh": "#2F9E6E",
+      "statusOkSoft": "rgb(63 191 135 / 16%)",
+      "statusOkInk": "#7FDCB4",
+      "statusWarnSoft": "rgb(219 169 74 / 16%)",
+      "statusWarnInk": "#E0BD6D",
+      "statusDownSoft": "rgb(214 108 84 / 16%)",
+      "statusDownInk": "#E08A72"
+    },
+    "accentThemes": {
+      "frontpost": {
+        "label": { "zh": "前沿深青", "en": "FrontPost Teal" },
+        "light": { "brandFill": "#264653", "brandInk": "#264653", "accent": "#A8DDDC" },
+        "dark": { "brandFill": "#264653", "brandInk": "#A8C4C8", "accent": "#7FA6AA" }
+      },
+      "lagoon": {
+        "label": { "zh": "泻湖", "en": "Lagoon" },
+        "light": {
+          "brandFill": "#47736F",
+          "brandInk": "#3C6763",
+          "brandPress": "#365C58",
+          "signalFill": "#47736F",
+          "brandLine": "color-mix(in srgb, #47736F 24%, transparent)",
+          "brandSoft": "color-mix(in srgb, #47736F 14%, var(--surface))",
+          "accent": "#A8D1C8",
+          "accentStrong": "#79B3A9"
+        },
+        "dark": {
+          "brandFill": "#365C58",
+          "brandInk": "#A8D1C8",
+          "brandPress": "#47736F",
+          "signalFill": "#79B3A9",
+          "brandLine": "color-mix(in srgb, #A8D1C8 42%, transparent)",
+          "brandSoft": "color-mix(in srgb, #47736F 30%, var(--surface))",
+          "accent": "#79B3A9",
+          "accentStrong": "#A8D1C8",
+          "inkSoft": "#D2D5D2"
+        }
+      },
+      "ochre": {
+        "label": { "zh": "赭金", "en": "Ochre" },
+        "light": {
+          "brandFill": "#876522",
+          "brandInk": "#74551D",
+          "brandPress": "#6B4E1A",
+          "signalFill": "#876522",
+          "brandLine": "color-mix(in srgb, #876522 24%, transparent)",
+          "brandSoft": "color-mix(in srgb, #876522 14%, var(--surface))",
+          "accent": "#E2C17B",
+          "accentStrong": "#C99B3B"
+        },
+        "dark": {
+          "brandFill": "#6B4E1A",
+          "brandInk": "#E2C17B",
+          "brandPress": "#876522",
+          "signalFill": "#E2C17B",
+          "signalInk": "#111318",
+          "brandLine": "color-mix(in srgb, #E2C17B 42%, transparent)",
+          "brandSoft": "color-mix(in srgb, #876522 30%, var(--surface))",
+          "accent": "#E2C17B",
+          "accentStrong": "#E2C17B",
+          "inkSoft": "#D2D5D2"
+        }
+      }
+    }
   },
   "radius": {
     "xs": 6,
@@ -40,9 +151,10 @@
     "lg": 16,
     "xl": 20,
     "2xl": 24,
-    "pill": 999
+    "pill": 999,
+    "cornerShape": "superellipse(1.45)",
+    "platform": { "ios": "borderCurve: continuous", "android": "roundness: 4" }
   },
-  "cornerShape": "superellipse(1.45)",
   "space": {
     "2xs": 4,
     "xs": 8,
@@ -55,96 +167,118 @@
     "4xl": 64
   },
   "font": {
-    "display": [
-      "Noto Sans SC",
-      "Inter",
-      "system-ui",
-      "sans-serif"
-    ],
-    "ui": [
-      "-apple-system",
-      "BlinkMacSystemFont",
-      "Noto Sans SC",
-      "Inter",
-      "system-ui",
-      "sans-serif"
-    ],
-    "mono": [
-      "SF Mono",
-      "JetBrains Mono",
-      "Menlo",
-      "Consolas",
-      "monospace"
-    ]
-  },
-  "typeScale": {
-    "display": {
-      "size": 48,
-      "lineHeight": 1.15,
-      "weight": 800
-    },
-    "headline": {
-      "size": 28,
-      "lineHeight": 1.3,
-      "weight": 700
-    },
-    "title1": {
-      "size": 22,
-      "lineHeight": 1.35,
-      "weight": 700
-    },
-    "title2": {
-      "size": 18,
-      "lineHeight": 1.4,
-      "weight": 600
-    },
-    "body": {
-      "size": 15,
-      "lineHeight": 1.6,
-      "weight": 400
-    },
-    "bodySmall": {
-      "size": 14,
-      "lineHeight": 1.55,
-      "weight": 400
-    },
-    "caption": {
-      "size": 12,
-      "lineHeight": 1.5,
-      "weight": 500
-    },
-    "micro": {
-      "size": 11,
-      "lineHeight": 1.4,
-      "weight": 500
+    "ui": ["Noto Sans SC", "Noto Sans Arabic", "-apple-system", "BlinkMacSystemFont", "Inter", "system-ui", "sans-serif"],
+    "display": ["Noto Sans SC", "Noto Sans Arabic", "Inter", "system-ui", "sans-serif"],
+    "editorial": ["Newsreader", "Noto Serif SC", "Noto Naskh Arabic", "Songti SC", "SimSun", "Georgia", "serif"],
+    "mono": ["SF Mono", "JetBrains Mono", "UI Monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+    "usage": {
+      "editorial": "仅用于说明型文档、阅读页标题、营销与封面展示；控件、数据、AI 回答正文禁止使用",
+      "ui": "产品全部高频界面、控件、表格、状态与表单"
     }
   },
+  "typeScale": {
+    "displayEditorial": { "weight": 600, "tracking": "-0.02em", "lineHeight": 1.1, "fluid": { "min": 34, "vw": 4.5, "max": 58 } },
+    "displayUi": { "size": 42, "weight": 500, "tracking": "-0.035em", "lineHeight": 1.1 },
+    "headline": { "size": 28, "lineHeight": 1.3, "weight": 700, "tracking": "0" },
+    "title1": { "size": 20, "lineHeight": 1.35, "weight": 700 },
+    "title2": { "size": 18, "lineHeight": 1.4, "weight": 600 },
+    "body": { "size": 15, "lineHeight": 1.6, "weight": 400 },
+    "bodySmall": { "size": 14, "lineHeight": 1.55, "weight": 400 },
+    "caption": { "size": 12, "lineHeight": 1.5, "weight": 500 },
+    "small": { "size": 13, "lineHeight": 1.5, "weight": 500 },
+    "micro": { "size": 11, "lineHeight": 1.4, "weight": 500 },
+    "badge": { "size": 10, "lineHeight": 1.4, "weight": 700, "tracking": "0.04em" },
+    "modes": {
+      "small": { "displayUi": 36, "headline": 24, "title1": 18, "body": 13, "small": 11, "caption": 11 },
+      "medium": { "displayUi": 42, "headline": 28, "title1": 20, "body": 15, "small": 13, "caption": 12 },
+      "large": { "displayUi": 48, "headline": 32, "title1": 23, "body": 17, "small": 14, "caption": 14 }
+    },
+    "forbidden": ["9px 及以下作为正文或控件标签", "低于 1.45 的正文行高"]
+  },
   "motion": {
-    "fast": 120,
-    "normal": 200,
-    "slow": 320,
-    "easeOut": "cubic-bezier(0.16, 1, 0.3, 1)",
-    "easeInOut": "cubic-bezier(0.65, 0, 0.35, 1)"
+    "duration": {
+      "instant": 0,
+      "quick": 120,
+      "feedback": 160,
+      "page": 240,
+      "panel": 280,
+      "imageReveal": 420,
+      "skeletonCycle": 3400
+    },
+    "easing": {
+      "out": "cubic-bezier(.22, 1, .36, 1)",
+      "enter": "cubic-bezier(.16, 1, .3, 1)",
+      "inOut": "cubic-bezier(.65, 0, .35, 1)",
+      "imageReveal": "cubic-bezier(.42, 0, 1, .42)",
+      "skeleton": "cubic-bezier(.42, 0, .58, 1)"
+    },
+    "imageReveal": { "duration": 420, "blur": 12, "scale": 1.035, "easing": "cubic-bezier(.42, 0, 1, .42)" },
+    "skeleton": { "cycle": 3400, "shimmerWidth": "34%", "translate": "-400%", "easing": "cubic-bezier(.42, 0, .58, 1)" },
+    "reducedMotion": { "strategy": "static-final-state", "maxDuration": "0.01ms", "disable": ["transform", "shimmer", "parallax", "auto-scroll"] }
   },
   "shadow": {
-    "xs": "0 1px 2px rgba(0, 0, 0, 0.03)",
-    "sm": "0 2px 6px -1px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03)",
-    "md": "0 8px 24px -4px rgba(0, 0, 0, 0.06), 0 4px 8px -2px rgba(0, 0, 0, 0.04)",
-    "lg": "0 20px 40px -8px rgba(0, 0, 0, 0.08), 0 8px 16px -4px rgba(0, 0, 0, 0.04)",
-    "xl": "0 32px 64px -12px rgba(0, 0, 0, 0.1), 0 16px 32px -8px rgba(0, 0, 0, 0.05)"
+    "light": {
+      "xs": "0 1px 2px rgb(0 0 0 / 3%)",
+      "sm": "0 2px 8px -2px rgb(38 70 83 / 8%), 0 1px 2px rgb(38 70 83 / 4%)",
+      "md": "0 10px 28px -12px rgb(38 70 83 / 18%), 0 4px 10px -6px rgb(38 70 83 / 12%)",
+      "header": "0 10px 30px -24px rgb(8 29 35 / 48%)",
+      "lg": "0 22px 44px -18px rgb(38 70 83 / 22%), 0 8px 16px -8px rgb(38 70 83 / 12%)",
+      "xl": "0 34px 70px -24px rgb(38 70 83 / 28%), 0 18px 34px -18px rgb(38 70 83 / 16%)"
+    },
+    "dark": {
+      "xs": "0 1px 2px rgb(0 0 0 / 40%)",
+      "sm": "0 2px 8px -2px rgb(0 0 0 / 50%)",
+      "md": "0 12px 30px -12px rgb(0 0 0 / 70%)",
+      "header": "0 10px 30px -24px rgb(0 0 0 / 70%)",
+      "lg": "0 20px 40px -8px rgb(0 0 0 / 60%), 0 8px 16px -4px rgb(0 0 0 / 40%)",
+      "xl": "0 32px 64px -12px rgb(0 0 0 / 70%), 0 16px 32px -8px rgb(0 0 0 / 50%)"
+    },
+    "note": "lg/xl 为设计侧扩展，产品仅实现 xs/sm/md/header"
   },
   "breakpoint": {
-    "mobile": 480,
-    "tablet": 768,
-    "desktop": 1024,
-    "wide": 1280
+    "compact": 600,
+    "mobile": 760,
+    "tablet": 900,
+    "laptop": 1120,
+    "wide": 1200,
+    "semantics": "max-width 断点，移动优先；compact ≤599 / mobile 600–759 / tablet 760–899 / laptop 900–1119 / desktop 1120–1199 / wide ≥1200",
+    "localOverrides": { "aiWorkspaceRailCollapse": 1100, "aiWorkspaceSingleColumn": 780 }
   },
-  "zIndex": {
-    "base": 0,
-    "elevated": 10,
-    "sticky": 20,
-    "overlay": 100,
-    "modal": 200,
-    "toast": 300
+  "layout": {
+    "container": 1180,
+    "readingMax": 760,
+    "aiRail": 210,
+    "aiEvidence": 286,
+    "headerMinHeight": 76,
+    "touchTarget": 44,
+    "controlMinHeight": 44
+  },
+  "layer": {
+    "header": 80,
+    "menu": 120,
+    "popover": 160,
+    "backdrop": 200,
+    "dialog": 210,
+    "notice": 250,
+    "system": 1000
+  },
+  "opacity": {
+    "disabled": 0.45,
+    "pressedVeil": 0.38,
+    "loadingContent": 0,
+    "shimmer": 0.92
+  },
+  "focus": {
+    "ringWidth": 2,
+    "offset": 2,
+    "color": "brandInk",
+    "style": "solid"
+  },
+  "state": {
+    "interactive": ["idle", "hover", "focused", "pressed", "disabled", "loading", "success", "error"],
+    "toggle": ["off", "on", "disabled"],
+    "content": ["default", "read", "saved", "hot", "muted"],
+    "async": ["idle", "pending", "streaming", "queued", "verified", "needs-review", "failed"],
+    "naming": "DOM 用 is-* 与 aria-* 双轨：is-loading + aria-busy，is-selected + aria-pressed，is-active + aria-current"
   }
 }
